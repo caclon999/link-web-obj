@@ -1,1 +1,1 @@
-https://quick-curriculum-ensuring-compensation.trycloudflare.com
+https://api.trycloudflare.com
