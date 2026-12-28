@@ -612,6 +612,43 @@ footer b{color:#c4d3e6;font-weight:700}
 #activateBtn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .lock-msg{position:relative;z-index:1;min-height:18px;margin-top:12px;font-size:12.5px;font-weight:700;color:#8fe8ff;line-height:1.5}
 .lock-msg.ok{color:#5ce1ff}
+/* ---------- BACKEND OFFLINE / WEB CLOSED ---------- */
+.offline-overlay{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,42,95,.18),transparent 55%),rgba(4,7,13,.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  animation:fadeIn .25s ease both;
+}
+.offline-overlay.hidden{display:none!important}
+.offline-card{
+  width:min(440px,100%);border-radius:26px;padding:28px 22px 24px;position:relative;overflow:hidden;text-align:center;
+  border:1px solid rgba(255,42,95,.38);
+  background:linear-gradient(160deg,rgba(44,22,46,.97),rgba(18,20,40,.98));
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(255,42,95,.15),inset 0 1px 0 rgba(255,255,255,.06);
+  animation:popIn .35s cubic-bezier(.2,.9,.25,1.15) both;
+}
+.offline-icon{
+  width:66px;height:66px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:31px;
+  background:linear-gradient(145deg,rgba(255,42,95,.18),rgba(124,92,255,.15));
+  border:1px solid rgba(255,42,95,.4);box-shadow:0 0 28px rgba(255,42,95,.18);
+}
+.offline-badge{
+  display:inline-block;margin-bottom:8px;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(255,42,95,.45);background:rgba(255,42,95,.12);color:#ffb4c6;
+  font-size:9.5px;font-weight:900;letter-spacing:1.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.offline-card h2{margin:0 0 8px;font-size:21px;letter-spacing:.8px;color:#ffe8ee}
+.offline-card p{margin:0 0 12px;color:#d6c9d6;font-size:13px;line-height:1.65}
+.offline-note{font-size:10.5px;color:#ff9db4;font-weight:800;letter-spacing:.3px;margin-bottom:16px}
+#offlineRetry{
+  width:100%;height:46px;border:0;border-radius:14px;cursor:pointer;font-weight:900;font-size:13px;letter-spacing:1px;color:#0a0c15;
+  background:linear-gradient(110deg,#ff2a5f 0%,#ff7d9d 40%,#00d9ff 100%);
+  box-shadow:0 0 24px rgba(255,42,95,.25),0 10px 24px rgba(0,217,255,.16);transition:.15s;
+}
+#offlineRetry:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#offlineRetry:disabled{opacity:.6;cursor:wait;transform:none}
+.offline-status{min-height:18px;margin-top:10px;font-size:12px;font-weight:700;color:#ffd0dc;line-height:1.5}
+.offline-status.ok{color:#7dffc8}
 
 .beta-notice{
   position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:22px;
@@ -1445,6 +1482,18 @@ footer b{color:#c4d3e6;font-weight:700}
   </div>
 </div>
 
+<div id="offlineOverlay" class="offline-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="offlineTitle">
+  <div class="offline-card">
+    <div class="offline-icon">📴</div>
+    <div class="offline-badge">BACKEND OFFLINE</div>
+    <h2 id="offlineTitle">WEB ĐANG ĐÓNG</h2>
+    <p id="offlineMsg">Chủ máy không chạy backend hoặc link công khai đã hết hạn. Web tạm thời không thể sử dụng. Vui lòng thử lại sau.</p>
+    <div class="offline-note">Không có phản hồi từ máy chủ • Không thể sử dụng</div>
+    <button id="offlineRetry" type="button">🔄 THỬ LẠI</button>
+    <div id="offlineStatus" class="offline-status"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1509,6 +1558,14 @@ footer b{color:#c4d3e6;font-weight:700}
     "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.": "Device is not activated. Enter the key provided by admin.",
     "Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.": "Could not check device status. Check your connection and try again.",
     "Chủ máy đang tắt hoặc link công khai đã hết hạn. Vui lòng thử lại sau.": "The host is offline or the public link has expired. Please try again later.",
+    "WEB ĐANG ĐÓNG": "WEBSITE IS CLOSED",
+    "Chủ máy không chạy backend hoặc link công khai đã hết hạn. Web tạm thời không thể sử dụng. Vui lòng thử lại sau.": "The host is not running the backend or the public link has expired. The website is temporarily unavailable. Please try again later.",
+    "Không có phản hồi từ máy chủ • Không thể sử dụng": "No response from the server • Unavailable",
+    "THỬ LẠI": "RETRY",
+    "Đang thử kết nối lại backend...": "Trying to reconnect to the backend...",
+    "Vẫn chưa kết nối được backend. Web đang đóng.": "Still cannot reach the backend. The website is closed.",
+    "Đã kết nối lại backend! Web sẵn sàng.": "Backend reconnected! The website is ready.",
+    "Mất kết nối": "Disconnected",
     "Đã sao chép mã thiết bị!": "Device ID copied!",
     "Vui lòng nhập key do admin cấp.": "Please enter the key provided by admin.",
     "Đang kiểm tra key...": "Checking key...",
@@ -1725,6 +1782,14 @@ footer b{color:#c4d3e6;font-weight:700}
     "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.": "Perangkat belum diaktifkan. Masukkan kunci dari admin.",
     "Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.": "Tidak dapat memeriksa status perangkat. Periksa koneksi dan coba lagi.",
     "Chủ máy đang tắt hoặc link công khai đã hết hạn. Vui lòng thử lại sau.": "Pemilik sedang offline atau tautan publik sudah kedaluwarsa. Silakan coba lagi nanti.",
+    "WEB ĐANG ĐÓNG": "SITUS DITUTUP",
+    "Chủ máy không chạy backend hoặc link công khai đã hết hạn. Web tạm thời không thể sử dụng. Vui lòng thử lại sau.": "Pemilik tidak menjalankan backend atau tautan publik sudah kedaluwarsa. Situs sementara tidak dapat digunakan. Silakan coba lagi nanti.",
+    "Không có phản hồi từ máy chủ • Không thể sử dụng": "Tidak ada respons dari server • Tidak dapat digunakan",
+    "THỬ LẠI": "COBA LAGI",
+    "Đang thử kết nối lại backend...": "Mencoba menyambung ulang ke backend...",
+    "Vẫn chưa kết nối được backend. Web đang đóng.": "Masih belum dapat terhubung ke backend. Situs ditutup.",
+    "Đã kết nối lại backend! Web sẵn sàng.": "Backend tersambung kembali! Situs siap digunakan.",
+    "Mất kết nối": "Terputus",
     "Đã sao chép mã thiết bị!": "ID perangkat tersalin!",
     "Vui lòng nhập key do admin cấp.": "Silakan masukkan kunci dari admin.",
     "Đang kiểm tra key...": "Memeriksa kunci...",
@@ -2207,6 +2272,9 @@ footer b{color:#c4d3e6;font-weight:700}
   const lockTitle = document.getElementById("lockTitle");
   const lockMsg = document.getElementById("lockMsg");
   const lockMsgBottom = document.getElementById("lockMsgBottom");
+  const offlineOverlay = document.getElementById("offlineOverlay");
+  const offlineRetry = document.getElementById("offlineRetry");
+  const offlineStatus = document.getElementById("offlineStatus");
   const deviceIdText = document.getElementById("deviceIdText");
   const deviceCopy = document.getElementById("deviceCopy");
   const activateForm = document.getElementById("activateForm");
@@ -2315,6 +2383,13 @@ footer b{color:#c4d3e6;font-weight:700}
     }
   }
 
+  // API helper: trang GitHub Pages dùng window.apiFetch (đọc link.txt),
+  // trang nhúng trong Flask dùng fetch cùng origin. Thiếu hàm này trang nhúng sẽ lỗi.
+  function apiFetch(path, options){
+    if (typeof window.apiFetch === "function") return window.apiFetch(path, options);
+    return fetch(path, options || {});
+  }
+
   // ---------- Device / Key activation ----------
   function loadDeviceId(){
     let id = null;
@@ -2335,6 +2410,27 @@ footer b{color:#c4d3e6;font-weight:700}
   let isActivated = false;
   let isKeyless = false;
   let expiryAtMs = 0;
+  let backendOffline = false;
+  let offlineChecking = false;
+  let offlineRetryTimer = null;
+
+  function setBackendOfflineUI(isOffline){
+    backendOffline = !!isOffline;
+    if (!offlineOverlay) return;
+    if (backendOffline) {
+      offlineOverlay.classList.remove("hidden");
+      expiryPill.className = "expiry-pill expired";
+      expiryText.textContent = t("Mất kết nối");
+      if (!offlineRetryTimer) {
+        offlineRetryTimer = setInterval(function(){ if (!document.hidden) checkStatus(false); }, 8000);
+      }
+    } else {
+      offlineOverlay.classList.add("hidden");
+      if (offlineRetryTimer) { clearInterval(offlineRetryTimer); offlineRetryTimer = null; }
+      if (offlineRetry) offlineRetry.disabled = false;
+      if (offlineStatus) { offlineStatus.textContent = ""; offlineStatus.className = "offline-status"; }
+    }
+  }
 
   function fmtCountdown(ms){
     const u = LANG_UNITS[currentLang] || LANG_UNITS.vi;
@@ -2405,22 +2501,62 @@ footer b{color:#c4d3e6;font-weight:700}
     expiryText.textContent = t("HSD: {v}", {v: fmtCountdown(left)});
   }
 
-  async function checkStatus(){
-    try {
-      const response = await apiFetch("/status?device_id=" + encodeURIComponent(DEVICE_ID), {cache: "no-store"});
-      const data = await response.json();
-      if (data && data.activated) {
-        setActivated(data);
-      } else {
-        showLock((data && data.message) || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
-      }
-    } catch (e) {
-      if (!isActivated) {
-        const offline = e && e.message && e.message.indexOf("Chủ máy đang tắt") === 0;
-        showLock(offline ? e.message : "Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.");
+  async function checkStatus(manualRetry){
+    if (offlineChecking) return;
+    offlineChecking = true;
+    const wasOffline = backendOffline;
+    if (manualRetry && offlineRetry) {
+      offlineRetry.disabled = true;
+      if (offlineStatus) {
+        offlineStatus.textContent = t("Đang thử kết nối lại backend...");
+        offlineStatus.className = "offline-status";
       }
     }
+    let response = null;
+    let data = null;
+    let failed = false;
+    try {
+      response = await apiFetch("/status?device_id=" + encodeURIComponent(DEVICE_ID), {cache: "no-store"});
+      if (!response || response.status >= 500 || response.status === 0) failed = true;
+    } catch (e) {
+      failed = true;
+    }
+    if (!failed) {
+      try {
+        data = await response.json();
+      } catch (e) {
+        failed = true;
+      }
+      if (!failed && (!data || typeof data !== "object")) failed = true;
+    }
+    offlineChecking = false;
+    if (failed) {
+      // Backend không trả về gì / link OFFLINE / 502-530 -> web đang đóng, không thể sử dụng.
+      setBackendOfflineUI(true);
+      if (manualRetry) {
+        if (offlineRetry) offlineRetry.disabled = false;
+        if (offlineStatus) {
+          offlineStatus.textContent = t("Vẫn chưa kết nối được backend. Web đang đóng.");
+          offlineStatus.className = "offline-status";
+        }
+      }
+      return;
+    }
+    setBackendOfflineUI(false);
+    if (wasOffline) showToast("Đã kết nối lại backend! Web sẵn sàng.");
+    if (data && data.activated) {
+      setActivated(data);
+    } else {
+      showLock((data && data.message) || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
+    }
   }
+
+  if (offlineRetry) {
+    offlineRetry.addEventListener("click", function(){ checkStatus(true); });
+  }
+  window.addEventListener("online", function(){
+    if (backendOffline) checkStatus(false);
+  });
 
   deviceCopy.addEventListener("click", function(){
     copyText(DEVICE_ID, "Đã sao chép mã thiết bị!");
@@ -3345,11 +3481,16 @@ footer b{color:#c4d3e6;font-weight:700}
           body: JSON.stringify({device_id: DEVICE_ID}),
           signal: controller ? controller.signal : undefined
         });
+      } catch (netErr) {
+        setBackendOfflineUI(true);
+        throw netErr;
       } finally {
         if (timeoutId) clearTimeout(timeoutId);
       }
+      if (!response || response.status >= 500 || response.status === 0) setBackendOfflineUI(true);
       let data = null;
       try { data = await response.json(); } catch (e) { data = null; }
+      if (!data) setBackendOfflineUI(true);
       if (seq !== botSeq) return;
       if (response.status === 403 && data && data.activated === false) {
         setBotSummary(data.message || "Thiết bị chưa được kích hoạt.", true);
@@ -3708,29 +3849,40 @@ footer b{color:#c4d3e6;font-weight:700}
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(function(){ controller.abort(); }, 55000);
-      const response = await apiFetch("/extract", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({url: link, device_id: DEVICE_ID}),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      const text = await response.text();
+      let response = null;
       try {
-        data = JSON.parse(text);
-      } catch (parseErr) {
-        data = {ok: false, message: "Dữ liệu trả về chưa hợp lệ, vui lòng thử lại."};
+        response = await apiFetch("/extract", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({url: link, device_id: DEVICE_ID}),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeoutId);
       }
-      if (response.status === 403 && data && data.activated === false) {
-        await finishAnimation(false);
-        showLock(data.message || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
-        busy = false;
-        goBtn.disabled = false;
-        goBtn.classList.remove("loading");
-        return;
+      if (!response || response.status >= 500 || response.status === 0) {
+        setBackendOfflineUI(true);
+        data = {ok: false, message: "Không kết nối được máy chủ, vui lòng thử lại."};
+      } else {
+        const text = await response.text();
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          setBackendOfflineUI(true);
+          data = {ok: false, message: "Dữ liệu trả về chưa hợp lệ, vui lòng thử lại."};
+        }
+        if (response.status === 403 && data && data.activated === false) {
+          await finishAnimation(false);
+          showLock(data.message || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
+          busy = false;
+          goBtn.disabled = false;
+          goBtn.classList.remove("loading");
+          return;
+        }
       }
       ok = !!(data && data.found);
     } catch (err) {
+      setBackendOfflineUI(true);
       const aborted = err && err.name === "AbortError";
       data = {
         ok: false,
@@ -3772,9 +3924,11 @@ footer b{color:#c4d3e6;font-weight:700}
         try { data = JSON.parse(txt) || {}; } catch (e) { data = {}; }
         return {status: res.status, ok: res.ok, data: data};
       }, function(){
+        setBackendOfflineUI(true);
         return {status: res.status, ok: false, data: {}, network: true};
       });
     }, function(){
+      setBackendOfflineUI(true);
       return {status: 0, ok: false, data: {}, network: true};
     });
   }
