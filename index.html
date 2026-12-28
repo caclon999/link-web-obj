@@ -556,6 +556,8 @@ footer b{color:#c4d3e6;font-weight:700}
 .menu-item.soon{opacity:.72;cursor:not-allowed}
 .menu-item.soon .ic{background:rgba(0,217,255,.08);border-color:rgba(0,217,255,.25)}
 .menu-item .soon-tag{display:block;font-size:9.5px;letter-spacing:1px;color:#5ce1ff;font-weight:900;margin-top:2px}
+.menu-item.soon:hover{background:transparent;border-color:transparent;transform:none}
+.menu-item.soon:disabled{color:#a9c4d6}
 .drawer-foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(124,144,170,.14);font-size:11px;color:#94a3b8;line-height:1.7}
 
 .lock-overlay{
@@ -1173,7 +1175,7 @@ footer b{color:#c4d3e6;font-weight:700}
     <div class="drawer-title">NoneObj Menu</div>
     <button id="drawerClose" class="drawer-close" type="button" aria-label="Đóng menu">✕</button>
   </div>
-  <div class="drawer-sub">Công cụ</div>
+  <div class="drawer-sub">1. Công cụ</div>
   <button id="menuGoody" class="menu-item active" type="button">
     <span class="ic">🎁</span>
     <span>Giải OBJ GOODY_BAG</span>
@@ -1185,6 +1187,14 @@ footer b{color:#c4d3e6;font-weight:700}
   <button id="menuHidden" class="menu-item" type="button">
     <span class="ic">👻</span>
     <span>Tạo Kí Tự Ẩn</span>
+  </button>
+  <button id="menuAutoCoins" class="menu-item soon" type="button" disabled aria-disabled="true">
+    <span class="ic">🪙</span>
+    <span>0.1: Tự động kiếm xu, tự động tham gia túi xu<span class="soon-tag">COMING SOON ...</span></span>
+  </button>
+  <button id="menuCoinRace" class="menu-item soon" type="button" disabled aria-disabled="true">
+    <span class="ic">🏆</span>
+    <span>0.2: Đua top cày xu<span class="soon-tag">Coming Soon...</span></span>
   </button>
   <div class="drawer-foot">
     <b>NoneObj - Web Giải OBJ V1.0</b><br>
@@ -1446,6 +1456,9 @@ footer b{color:#c4d3e6;font-weight:700}
     "Đang kiểm tra...": "Checking...",
     "Đóng menu": "Close menu",
     "Công cụ": "Tools",
+    "1. Công cụ": "1. Tools",
+    "0.1: Tự động kiếm xu, tự động tham gia túi xu": "0.1: Auto-farm coins, auto-join coin bags",
+    "0.2: Đua top cày xu": "0.2: Coin farming leaderboard race",
     "Giải OBJ GOODY_BAG": "Solve GOODY_BAG OBJ",
     "BOT QUÉT RƯƠNG VÀ TÚI": "CHEST & BAG SCANNER BOT",
     "NoneObj - Web Giải OBJ V1.0": "NoneObj - OBJ Solver V1.0",
@@ -1657,6 +1670,11 @@ footer b{color:#c4d3e6;font-weight:700}
     "Đang kiểm tra...": "Memeriksa...",
     "Đóng menu": "Tutup menu",
     "Công cụ": "Alat",
+    "1. Công cụ": "1. Alat",
+    "0.1: Tự động kiếm xu, tự động tham gia túi xu": "0.1: Otomatis cari koin, otomatis ikut kantong koin",
+    "COMING SOON ...": "SEGERA HADIR ...",
+    "0.2: Đua top cày xu": "0.2: Balapan papan peringkat koin",
+    "Coming Soon...": "Segera Hadir...",
     "Giải OBJ GOODY_BAG": "Buka OBJ GOODY_BAG",
     "BOT QUÉT RƯƠNG VÀ TÚI": "BOT PEMINDAI PETI & KANTONG",
     "NoneObj - Web Giải OBJ V1.0": "NoneObj - Web Pembuka OBJ V1.0",
