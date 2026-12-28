@@ -1112,6 +1112,29 @@ footer b{color:#c4d3e6;font-weight:700}
 .hidden-table .role-ins{background:rgba(0,255,153,.12);color:#8effcc;border-color:rgba(0,255,153,.25)}
 .hidden-table .role-tail{background:rgba(140,107,255,.16);color:#cfc0ff;border-color:rgba(140,107,255,.32)}
 .hidden-table .more td{color:#7f95a8;font-style:italic;text-align:center}
+/* ---------- ADMIN GATE (Tạo Kí Tự Ẩn) ---------- */
+.hidden-gate{
+  display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;
+  border:1px solid rgba(255,196,0,.30);
+  background:linear-gradient(160deg, rgba(255,196,0,.10), rgba(8,14,26,.72));
+  box-shadow:inset 0 0 34px rgba(255,196,0,.06);
+}
+.hidden-gate.hidden{display:none!important}
+.hidden-gate-badge{
+  align-self:flex-start;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(255,196,0,.42);background:rgba(255,196,0,.12);
+  color:#ffe08a;font-size:9.5px;font-weight:900;letter-spacing:1.4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.hidden-gate-title{margin:0;font-size:16px;font-weight:900;letter-spacing:.6px;color:#fff6d6}
+.hidden-gate-sub{margin:0;font-size:12px;line-height:1.6;color:#c7d4e6;font-weight:600}
+#hiddenUnlockForm{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#hiddenUnlockForm .hidden-input{flex:1 1 220px;min-width:0;height:46px;resize:none;padding:0 13px}
+#hiddenUnlockForm .hidden-btn{flex:0 0 auto;min-width:130px}
+.hidden-gate-msg{min-height:18px;font-size:12px;font-weight:800;color:#ffb4c6;line-height:1.5}
+.hidden-gate-msg.ok{color:#7dffc8}
+.hidden-gate-note{font-size:9.5px;line-height:1.5;color:#7f95a8;font-weight:700;font-family:ui-monospace,monospace}
+.hidden-gate-msg + .hidden-gate-note{margin-top:-2px}
 @media(max-width:560px){
   .hidden-modes{grid-template-columns:1fr}
   .hidden-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1308,7 +1331,18 @@ footer b{color:#c4d3e6;font-weight:700}
       <p class="hidden-sub">Chèn kí tự vô hình vào từng chữ, thêm 199 kí tự ẩn khác nhau ở cuối và xem phân tích Unicode chi tiết.</p>
       <div class="hidden-warning"><span class="ic">⚠️</span><span>Chỉ iOS mới có thể tạo, Android không thể tạo được.</span></div>
     </div>
-    <div class="hidden-grid">
+    <div id="hiddenGate" class="hidden-gate">
+      <div class="hidden-gate-badge">🔒 ADMIN ONLY</div>
+      <h3 class="hidden-gate-title">KHU VỰC CHỈ DÀNH CHO ADMIN</h3>
+      <p class="hidden-gate-sub">Chỉ admin mới được phép vào. Nhập key admin do quản trị viên cấp để mở Tạo Kí Tự Ẩn.</p>
+      <form id="hiddenUnlockForm" autocomplete="off">
+        <input id="hiddenKeyInput" class="hidden-input" type="text" autocomplete="off" spellcheck="false" placeholder="Nhập key admin...">
+        <button id="hiddenUnlockBtn" class="hidden-btn primary" type="submit"><span class="ic">🔓</span> <span>MỞ KHOÁ</span></button>
+      </form>
+      <div id="hiddenGateMsg" class="hidden-gate-msg"></div>
+      <div class="hidden-gate-note">Mã hoá engine: AES-GCM • Khoá theo thiết bị • Có thời hạn • Thu hồi được</div>
+    </div>
+    <div id="hiddenApp" class="hidden-grid hidden">
       <label class="hidden-label" for="hiddenInput">Văn bản cần chèn kí tự ẩn</label>
       <textarea id="hiddenInput" class="hidden-input" rows="4" spellcheck="false" placeholder="Nhập văn bản cần chèn kí tự ẩn..."></textarea>
       <div id="hiddenModes" class="hidden-modes" role="tablist">
@@ -1379,6 +1413,8 @@ footer b{color:#c4d3e6;font-weight:700}
 </div>
 
 <div id="toast"></div>
+
+<script id="hiddenEngineObj" type="application/json">{"v":1,"alg":"A256GCM","iv":"CYOP6FxQXjA2ybDS","ct":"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"}</script>
 
 <div id="lockOverlay" class="lock-overlay hidden">
   <div class="lock-card">
@@ -1596,7 +1632,25 @@ footer b{color:#c4d3e6;font-weight:700}
     "Sinh đuôi ẩn: {n} codepoint khác nhau": "Generating hidden tail: {n} distinct codepoints",
     "Xáo trộn & mã hóa đuôi... 100%": "Shuffling & encoding tail... 100%",
     "Đóng gói kết quả: {n} codepoint": "Packing result: {n} codepoints",
-    "HOÀN TẤT. Không gửi dữ liệu lên máy chủ.": "DONE. No data sent to the server."
+    "HOÀN TẤT. Không gửi dữ liệu lên máy chủ.": "DONE. No data sent to the server.",
+    "KHU VỰC CHỈ DÀNH CHO ADMIN": "ADMIN-ONLY AREA",
+    "Chỉ admin mới được phép vào. Nhập key admin do quản trị viên cấp để mở Tạo Kí Tự Ẩn.": "Only admins are allowed. Enter an admin key issued by the administrator to unlock the Hidden Character Generator.",
+    "Nhập key admin...": "Enter admin key...",
+    "MỞ KHOÁ": "UNLOCK",
+    "Mã hoá engine: AES-GCM • Khoá theo thiết bị • Có thời hạn • Thu hồi được": "Engine encryption: AES-GCM • Device-bound • Expiring • Revocable",
+    "Thiếu mã thiết bị. Hãy tải lại trang và thử lại.": "Missing device ID. Please reload the page and try again.",
+    "Vui lòng nhập key admin.": "Please enter the admin key.",
+    "Key admin không hợp lệ hoặc không có quyền vào mục này.": "Invalid admin key or no permission for this section.",
+    "Key admin đã bị thu hồi.": "This admin key has been revoked.",
+    "Key admin này đã được kích hoạt trên thiết bị khác.": "This admin key is already activated on another device.",
+    "Key admin đã hết hạn. Vui lòng nhập key mới.": "The admin key has expired. Please enter a new key.",
+    "Đã mở khoá Tạo Kí Tự Ẩn.": "Hidden Character Generator unlocked.",
+    "Không thể xác thực key admin lúc này. Vui lòng thử lại.": "Cannot verify the admin key right now. Please try again.",
+    "Phiên admin không hợp lệ. Vui lòng nhập lại key admin.": "Invalid admin session. Please enter the admin key again.",
+    "Phiên admin đã hết hạn hoặc bị thu hồi. Vui lòng nhập lại key admin.": "The admin session has expired or been revoked. Please enter the admin key again.",
+    "Đang kiểm tra key admin...": "Checking admin key...",
+    "Không kết nối được máy chủ, vui lòng thử lại.": "Cannot connect to the server, please try again.",
+    "Không giải mã được engine. Vui lòng thử lại.": "Could not decrypt the engine. Please try again."
   },
   "id": {
     "Mở menu": "Buka menu",
@@ -1789,7 +1843,25 @@ footer b{color:#c4d3e6;font-weight:700}
     "Sinh đuôi ẩn: {n} codepoint khác nhau": "Membuat ekor tersembunyi: {n} codepoint berbeda",
     "Xáo trộn & mã hóa đuôi... 100%": "Mengacak & mengodekan ekor... 100%",
     "Đóng gói kết quả: {n} codepoint": "Mengemas hasil: {n} codepoint",
-    "HOÀN TẤT. Không gửi dữ liệu lên máy chủ.": "SELESAI. Tidak ada data dikirim ke server."
+    "HOÀN TẤT. Không gửi dữ liệu lên máy chủ.": "SELESAI. Tidak ada data dikirim ke server.",
+    "KHU VỰC CHỈ DÀNH CHO ADMIN": "AREA KHUSUS ADMIN",
+    "Chỉ admin mới được phép vào. Nhập key admin do quản trị viên cấp để mở Tạo Kí Tự Ẩn.": "Hanya admin yang diizinkan. Masukkan key admin yang diberikan administrator untuk membuka Pembuat Karakter Tersembunyi.",
+    "Nhập key admin...": "Masukkan key admin...",
+    "MỞ KHOÁ": "BUKA KUNCI",
+    "Mã hoá engine: AES-GCM • Khoá theo thiết bị • Có thời hạn • Thu hồi được": "Enkripsi engine: AES-GCM • Terikat perangkat • Kedaluwarsa • Dapat dicabut",
+    "Thiếu mã thiết bị. Hãy tải lại trang và thử lại.": "ID perangkat tidak ada. Muat ulang halaman dan coba lagi.",
+    "Vui lòng nhập key admin.": "Silakan masukkan key admin.",
+    "Key admin không hợp lệ hoặc không có quyền vào mục này.": "Key admin tidak valid atau tidak punya izin untuk bagian ini.",
+    "Key admin đã bị thu hồi.": "Key admin ini telah dicabut.",
+    "Key admin này đã được kích hoạt trên thiết bị khác.": "Key admin ini sudah diaktifkan di perangkat lain.",
+    "Key admin đã hết hạn. Vui lòng nhập key mới.": "Key admin telah kedaluwarsa. Silakan masukkan key baru.",
+    "Đã mở khoá Tạo Kí Tự Ẩn.": "Pembuat Karakter Tersembunyi dibuka.",
+    "Không thể xác thực key admin lúc này. Vui lòng thử lại.": "Tidak dapat memverifikasi key admin saat ini. Silakan coba lagi.",
+    "Phiên admin không hợp lệ. Vui lòng nhập lại key admin.": "Sesi admin tidak valid. Silakan masukkan kembali key admin.",
+    "Phiên admin đã hết hạn hoặc bị thu hồi. Vui lòng nhập lại key admin.": "Sesi admin telah kedaluwarsa atau dicabut. Silakan masukkan kembali key admin.",
+    "Đang kiểm tra key admin...": "Memeriksa key admin...",
+    "Không kết nối được máy chủ, vui lòng thử lại.": "Tidak dapat terhubung ke server, silakan coba lagi.",
+    "Không giải mã được engine. Vui lòng thử lại.": "Tidak dapat mendekripsi engine. Silakan coba lagi."
   }
 };
   const I18N_LANG_KEY = "noneobj_lang";
@@ -2447,6 +2519,7 @@ footer b{color:#c4d3e6;font-weight:700}
     botPanel.classList.add("hidden");
     hiddenPanel.classList.remove("hidden");
     window.scrollTo({top: 0, behavior: "smooth"});
+    onHiddenMenuOpen();
   });
 
   function fmtNumber(value){
@@ -3653,470 +3726,205 @@ footer b{color:#c4d3e6;font-weight:700}
     goBtn.disabled = false;
     goBtn.classList.remove("loading");
   });
-  // ================= HIDDEN TEXT GENERATOR (Tạo Kí Tự Ẩn) — CLIENT-SIDE ONLY =================
-  (function(){
-    var H_SUFFIX_COUNT = 199;
-    var H_TABLE_LIMIT = 500;
-    var H_MAX_INPUT = 10000;
+  // ================= HIDDEN TEXT GENERATOR — ADMIN GATE + ENCRYPTED ENGINE OBJ =================
+  var HIDDEN_SESSION_KEY = "noneobj_hidden_session";
+  var hiddenGateEl = document.getElementById("hiddenGate");
+  var hiddenAppEl = document.getElementById("hiddenApp");
+  var hiddenGateForm = document.getElementById("hiddenUnlockForm");
+  var hiddenKeyInput = document.getElementById("hiddenKeyInput");
+  var hiddenUnlockBtn = document.getElementById("hiddenUnlockBtn");
+  var hiddenGateMsg = document.getElementById("hiddenGateMsg");
+  var hiddenUnlocked = false;
+  var hiddenEngineLoaded = false;
+  var hiddenVerifying = false;
+  var hiddenExpireTimer = null;
 
-    // Unicode ẩn thật sự: chỉ zero-width / format vô hình, KHÔNG dùng kí tự chiếm chỗ
-    // (không Hangul filler, không dấu Ả Rập, không U+FFFC, không bidi override)
-    var H_UNI_ITEMS = [
-      [0x200B, "ZERO WIDTH SPACE", "Cf"],
-      [0x200C, "ZERO WIDTH NON-JOINER", "Cf"],
-      [0x200D, "ZERO WIDTH JOINER", "Cf"],
-      [0x2060, "WORD JOINER", "Cf"],
-      [0xFEFF, "ZERO WIDTH NO-BREAK SPACE", "Cf"],
-      [0x00AD, "SOFT HYPHEN", "Cf"],
-      [0x034F, "COMBINING GRAPHEME JOINER", "Mn"],
-      [0x061C, "ARABIC LETTER MARK", "Cf"],
-      [0x180E, "MONGOLIAN VOWEL SEPARATOR", "Cf"],
-      [0x200E, "LEFT-TO-RIGHT MARK", "Cf"],
-      [0x200F, "RIGHT-TO-LEFT MARK", "Cf"]
-    ];
-
-    // Kí tự đệm (Arabic combining marks) — giống ví dụ dạng Ả Rập
-    var H_PAD_ITEMS = [
-      [0x064B, "ARABIC FATHATAN", "Mn"],
-      [0x064C, "ARABIC DAMMATAN", "Mn"],
-      [0x064D, "ARABIC KASRATAN", "Mn"],
-      [0x064E, "ARABIC FATHA", "Mn"],
-      [0x064F, "ARABIC DAMMA", "Mn"],
-      [0x0650, "ARABIC KASRA", "Mn"],
-      [0x0651, "ARABIC SHADDA", "Mn"],
-      [0x0652, "ARABIC SUKUN", "Mn"],
-      [0x0653, "ARABIC MADDAH ABOVE", "Mn"],
-      [0x0654, "ARABIC HAMZA ABOVE", "Mn"],
-      [0x0655, "ARABIC HAMZA BELOW", "Mn"],
-      [0x0656, "ARABIC SUBSCRIPT ALEF", "Mn"],
-      [0x0657, "ARABIC INVERTED DAMMA", "Mn"],
-      [0x0658, "ARABIC MARK NOON GHUNNA", "Mn"],
-      [0x0659, "ARABIC ZWARAKAY", "Mn"],
-      [0x065A, "ARABIC VOWEL SIGN SMALL V ABOVE", "Mn"],
-      [0x065B, "ARABIC VOWEL SIGN INVERTED SMALL V ABOVE", "Mn"],
-      [0x065C, "ARABIC VOWEL SIGN DOT BELOW", "Mn"],
-      [0x065D, "ARABIC REVERSED DAMMA", "Mn"],
-      [0x065E, "ARABIC FATHA WITH TWO DOTS", "Mn"],
-      [0x065F, "ARABIC WAVY HAMZA BELOW", "Mn"],
-      [0x0670, "ARABIC LETTER SUPERSCRIPT ALEF", "Mn"],
-      [0x06D6, "ARABIC SMALL HIGH LIGATURE SAD WITH LAM WITH ALEF MAKSURA", "Mn"],
-      [0x06D7, "ARABIC SMALL HIGH LIGATURE QAF WITH LAM WITH ALEF MAKSURA", "Mn"],
-      [0x06D8, "ARABIC SMALL HIGH MEEM INITIAL FORM", "Mn"],
-      [0x06D9, "ARABIC SMALL HIGH LAM ALEF", "Mn"],
-      [0x06DA, "ARABIC SMALL HIGH JEEM", "Mn"],
-      [0x06DB, "ARABIC SMALL HIGH THREE DOTS", "Mn"],
-      [0x06DC, "ARABIC SMALL HIGH SEEN", "Mn"],
-      [0x06DF, "ARABIC SMALL HIGH ROUNDED ZERO", "Mn"],
-      [0x06E0, "ARABIC SMALL HIGH UPRIGHT RECTANGULAR ZERO", "Mn"],
-      [0x06E1, "ARABIC SMALL HIGH DOTLESS HEAD OF KHAH", "Mn"],
-      [0x06E2, "ARABIC SMALL HIGH MEEM ISOLATED FORM", "Mn"],
-      [0x06E3, "ARABIC SMALL LOW SEEN", "Mn"],
-      [0x06E4, "ARABIC SMALL HIGH MADDA", "Mn"],
-      [0x06E7, "ARABIC SMALL HIGH YEH", "Mn"],
-      [0x06E8, "ARABIC SMALL HIGH NOON", "Mn"],
-      [0x06EA, "ARABIC EMPTY CENTRE LOW STOP", "Mn"],
-      [0x06EB, "ARABIC EMPTY CENTRE HIGH STOP", "Mn"],
-      [0x06EC, "ARABIC ROUNDED HIGH STOP WITH FILLED CENTRE", "Mn"],
-      [0x06ED, "ARABIC SMALL LOW MEEM", "Mn"]
-    ];
-
-    function hRange(a, b){
-      var out = [];
-      for (var i = a; i <= b; i++) out.push(i);
-      return out;
-    }
-    var H_VS_BASIC = hRange(0xFE00, 0xFE0F);
-    var H_VS_SUPP = hRange(0xE0100, 0xE01EF);
-    var H_UNI_CPS = H_UNI_ITEMS.map(function(x){ return x[0]; });
-    var H_PAD_CPS = H_PAD_ITEMS.map(function(x){ return x[0]; });
-
-    var H_INFO = {};
-    function hRegisterInfo(items){
-      items.forEach(function(it){ H_INFO[it[0]] = {name: it[1], cat: it[2]}; });
-    }
-    hRegisterInfo(H_UNI_ITEMS);
-    hRegisterInfo(H_PAD_ITEMS);
-    H_VS_BASIC.forEach(function(cp, i){ H_INFO[cp] = {name: "VARIATION SELECTOR-" + (i + 1), cat: "Mn"}; });
-    H_VS_SUPP.forEach(function(cp, i){ H_INFO[cp] = {name: "VARIATION SELECTOR-" + (i + 17), cat: "Mn"}; });
-    H_INFO[0xFFFC] = {name: "OBJECT REPLACEMENT CHARACTER", cat: "So"};
-
-    // Ứng viên cho 199 kí tự đuôi (tất cả khác nhau, đều vô hình):
-    // - Unicode ẩn: chỉ variation selector (zero-width, không chiếm chỗ, không hiện dấu)
-    // - Kí tự đệm: toàn bộ dấu Ả Rập + U+FFFC + variation selector
-    var H_VS_ALL = H_VS_BASIC.concat(H_VS_SUPP);
-    var H_SUFFIX_UNISA = H_VS_ALL;
-    var H_SUFFIX_PAD_FIXED = H_PAD_CPS.concat([0xFFFC]);
-
-    function hHex(cp){
-      var s = cp.toString(16).toUpperCase();
-      while (s.length < 4) s = "0" + s;
-      return s;
-    }
-
-    function hShuffle(arr){
-      var a = arr.slice();
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = a[i]; a[i] = a[j]; a[j] = t;
-      }
-      return a;
-    }
-
-    function hInputInfo(cp, ch){
-      if (H_INFO[cp]) return H_INFO[cp];
-      if (cp === 0x0A) return {name: "LINE FEED", cat: "Cc"};
-      if (cp === 0x0D) return {name: "CARRIAGE RETURN", cat: "Cc"};
-      if (cp === 0x09) return {name: "CHARACTER TABULATION", cat: "Cc"};
-      if (cp === 0x20) return {name: "SPACE", cat: "Zs"};
-      if (cp >= 0x41 && cp <= 0x5A) return {name: "LATIN CAPITAL LETTER " + ch.toUpperCase(), cat: "Lu"};
-      if (cp >= 0x61 && cp <= 0x7A) return {name: "LATIN SMALL LETTER " + ch.toUpperCase(), cat: "Ll"};
-      if (cp >= 0x30 && cp <= 0x39) return {name: "DIGIT " + ch, cat: "Nd"};
-      if (cp >= 0x1E00 && cp <= 0x1EFF) return {name: "LATIN LETTER", cat: "L"};
-      if (cp >= 0x00C0 && cp <= 0x024F) return {name: "LATIN LETTER", cat: "L"};
-      if (cp >= 0x1F000 && cp <= 0x1FAFF) return {name: "EMOJI / SYMBOL", cat: "So"};
-      return {name: "INPUT CHARACTER", cat: "L"};
-    }
-
-    function hBuild(text, mode){
-      var inputCps = Array.from(text);
-      var pool = hShuffle(mode === "pad" ? H_PAD_CPS : H_UNI_CPS);
-      var parts = [];
-      var out = "";
-      var inserted = 0;
-      for (var i = 0; i < inputCps.length; i++) {
-        var ch = inputCps[i];
-        var cp = ch.codePointAt(0);
-        parts.push({cp: cp, role: "orig", orig: ch});
-        out += ch;
-        if (cp === 0x0A || cp === 0x0D) continue; // giữ nguyên xuống dòng
-        var insCp = pool[inserted % pool.length];
-        parts.push({cp: insCp, role: "ins"});
-        out += String.fromCodePoint(insCp);
-        inserted++;
-      }
-      var suffix;
-      if (mode === "pad") {
-        // 41 dấu Ả Rập + U+FFFC + 157 variation selector = 199 codepoint khác nhau
-        var vsNeed = H_SUFFIX_COUNT - H_SUFFIX_PAD_FIXED.length;
-        var vsPick = hShuffle(H_VS_ALL).slice(0, vsNeed);
-        suffix = hShuffle(H_SUFFIX_PAD_FIXED.concat(vsPick));
-      } else {
-        // 199 variation selector khác nhau (vô hình hoàn toàn)
-        suffix = hShuffle(H_SUFFIX_UNISA).slice(0, H_SUFFIX_COUNT);
-      }
-      var seen = {};
-      suffix.forEach(function(cp){ seen[cp] = 1; });
-      var suffixDistinct = Object.keys(seen).length;
-      for (var s = 0; s < suffix.length; s++) {
-        parts.push({cp: suffix[s], role: "tail"});
-        out += String.fromCodePoint(suffix[s]);
-      }
-      var cats = {};
-      var hiddenSeen = {};
-      parts.forEach(function(p){
-        var info = p.role === "orig" ? hInputInfo(p.cp, p.orig) : (H_INFO[p.cp] || {name: "HIDDEN CHARACTER", cat: "Cf"});
-        p.name = info.name;
-        p.cat = info.cat;
-        cats[info.cat] = (cats[info.cat] || 0) + 1;
-        if (p.role !== "orig") hiddenSeen[p.cp] = 1;
+  function hApiFetch(path, options){
+    if (typeof window.apiFetch === "function") return window.apiFetch(path, options);
+    return fetch(path, options || {});
+  }
+  function hApiJson(path, payload){
+    return hApiFetch(path, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload || {})
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data = {};
+        try { data = JSON.parse(txt) || {}; } catch (e) { data = {}; }
+        return {status: res.status, ok: res.ok, data: data};
+      }, function(){
+        return {status: res.status, ok: false, data: {}, network: true};
       });
-      return {
-        mode: mode,
-        input: text,
-        inputCount: inputCps.length,
-        inserted: inserted,
-        suffixCount: suffix.length,
-        suffixDistinct: suffixDistinct,
-        total: parts.length,
-        output: out,
-        parts: parts,
-        cats: cats,
-        hiddenUnique: Object.keys(hiddenSeen).length
-      };
-    }
-
-    function hEscapedHtml(res){
-      var html = "";
-      res.parts.forEach(function(p){
-        if (p.role === "orig") {
-          if (p.cp === 0x0A) { html += '<span class="hidden-esc-char">\n</span>'; return; }
-          html += '<span class="hidden-esc-char">' + esc(p.orig) + '</span>';
-        } else {
-          var cls = p.role === "tail" ? "hidden-esc-suffix" : "hidden-esc-mark";
-          html += '<span class="' + cls + '">[U+' + hHex(p.cp) + ']</span>';
-        }
+    }, function(){
+      return {status: 0, ok: false, data: {}, network: true};
+    });
+  }
+  function hB64Bytes(b64){
+    var bin = atob(String(b64 || ""));
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function hLoadEngine(engineKey){
+    if (hiddenEngineLoaded) return Promise.resolve();
+    var el = document.getElementById("hiddenEngineObj");
+    if (!el) return Promise.reject(new Error("missing hidden engine object"));
+    if (!window.crypto || !window.crypto.subtle) return Promise.reject(new Error("WebCrypto not supported"));
+    var obj = JSON.parse(el.textContent || el.innerText || "{}");
+    return window.crypto.subtle.importKey("raw", hB64Bytes(engineKey), {name: "AES-GCM"}, false, ["decrypt"])
+      .then(function(cryptoKey){
+        return window.crypto.subtle.decrypt({name: "AES-GCM", iv: hB64Bytes(obj.iv)}, cryptoKey, hB64Bytes(obj.ct));
+      })
+      .then(function(buf){
+        var src = new TextDecoder("utf-8").decode(new Uint8Array(buf));
+        var run = new Function("env", src);
+        run({t: t, esc: esc, copyText: copyText, showToast: showToast});
+        hiddenEngineLoaded = true;
       });
-      return html;
-    }
-
-    function hAnalysisHtml(res){
-      var cards = [
-        {v: res.inputCount, k: "Kí tự gốc"},
-        {v: res.inserted, k: "Đã chèn"},
-        {v: res.suffixDistinct, k: "Đuôi ẩn"},
-        {v: res.total, k: "Tổng codepoint"}
-      ];
-      var html = '<div class="hidden-cards">' + cards.map(function(c){
-        return '<div class="hidden-card"><b>' + c.v + '</b><span>' + esc(t(c.k)) + '</span></div>';
-      }).join("") + '</div>';
-
-      var catKeys = Object.keys(res.cats).sort(function(a, b){ return res.cats[b] - res.cats[a]; });
-      html += '<div class="hidden-block"><div class="hidden-block-title">' + esc(t("Phân bố nhóm kí tự")) + '</div><div class="hidden-cats">' +
-        catKeys.map(function(k){
-          return '<span class="hidden-cat">' + esc(k) + ' <i>' + res.cats[k] + '</i></span>';
-        }).join("") + '</div></div>';
-
-      html += '<div class="hidden-block"><div class="hidden-block-title">' + esc(t("Bản xem trước dạng escape")) + '</div><pre class="hidden-escape">' + hEscapedHtml(res) + '</pre></div>';
-
-      var shown = res.parts.slice(0, H_TABLE_LIMIT);
-      var heads = ["STT", "Codepoint", "Kí tự", "Tên Unicode", "Nhóm", "Vai trò"];
-      var rows = shown.map(function(p, idx){
-        var roleLabel = p.role === "orig" ? t("Gốc") : (p.role === "ins" ? t("Chèn") : t("Đuôi"));
-        var roleCls = p.role === "orig" ? "role-orig" : (p.role === "ins" ? "role-ins" : "role-tail");
-        var chHtml;
-        if (p.role === "orig") {
-          var disp = p.orig;
-          if (p.cp === 0x0A) disp = "↵";
-          else if (p.cp === 0x0D) disp = "␍";
-          else if (p.cp === 0x20) disp = "␣";
-          chHtml = '<span class="ch-visible">' + esc(disp) + '</span>';
-        } else {
-          chHtml = '<span class="ch-hidden">·</span>';
-        }
-        return '<tr class="' + (p.role === "orig" ? "" : "is-hidden") + '">' +
-          '<td class="idx">' + (idx + 1) + '</td>' +
-          '<td class="cp">U+' + hHex(p.cp) + '</td>' +
-          '<td class="ch">' + chHtml + '</td>' +
-          '<td>' + esc(p.name) + '</td>' +
-          '<td>' + esc(p.cat) + '</td>' +
-          '<td><span class="role ' + roleCls + '">' + esc(roleLabel) + '</span></td></tr>';
-      }).join("");
-      if (res.total > shown.length) {
-        rows += '<tr class="more"><td colspan="6">' + esc(t("… và {n} codepoint nữa (bảng chỉ hiển thị {max} dòng đầu)", {n: res.total - shown.length, max: H_TABLE_LIMIT})) + '</td></tr>';
+  }
+  function hGetSession(){
+    try {
+      var raw = localStorage.getItem(HIDDEN_SESSION_KEY);
+      if (!raw) return null;
+      if (raw.charAt(0) === "{") {
+        var obj = JSON.parse(raw);
+        if (obj && obj.token) return obj;
+        return null;
       }
-      html += '<div class="hidden-block"><div class="hidden-block-title">' + esc(t("Bảng codepoint")) + ' (' + res.total + ')</div><div class="hidden-table-wrap"><table class="hidden-table"><thead><tr>' +
-        heads.map(function(h){ return '<th>' + esc(t(h)) + '</th>'; }).join("") +
-        '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
-      return html;
+      return {token: raw, exp: 0};
+    } catch (e) { return null; }
+  }
+  function hSetSession(token, exp){
+    try {
+      if (token) localStorage.setItem(HIDDEN_SESSION_KEY, JSON.stringify({token: token, exp: Number(exp) || 0}));
+      else localStorage.removeItem(HIDDEN_SESSION_KEY);
+    } catch (e) {}
+  }
+  function hSetGateMsg(msg, ok){
+    if (!hiddenGateMsg) return;
+    hiddenGateMsg.textContent = msg ? t(msg) : "";
+    hiddenGateMsg.className = "hidden-gate-msg" + (ok ? " ok" : "");
+  }
+  function hScheduleExpiry(exp){
+    if (hiddenExpireTimer) { clearTimeout(hiddenExpireTimer); hiddenExpireTimer = null; }
+    var ms = Number(exp || 0) * 1000 - Date.now();
+    if (!isFinite(ms) || ms <= 0) return;
+    hiddenExpireTimer = setTimeout(function(){
+      hiddenUnlocked = false;
+      hSetSession("", 0);
+      hUpdateHiddenUI();
+      hSetGateMsg("Key admin đã hết hạn. Vui lòng nhập key mới.", false);
+    }, Math.min(ms + 500, 2147483000));
+  }
+  function hUpdateHiddenUI(){
+    if (!hiddenGateEl || !hiddenAppEl) return;
+    var open = hiddenUnlocked && hiddenEngineLoaded;
+    hiddenGateEl.classList.toggle("hidden", open);
+    hiddenAppEl.classList.toggle("hidden", !open);
+  }
+  function hApplyAuth(data){
+    var exp = Number(data.expires_at || 0);
+    return hLoadEngine(data.engine_key).then(function(){
+      hiddenUnlocked = true;
+      hSetSession(data.token || (hGetSession() || {}).token || "", exp);
+      hScheduleExpiry(exp);
+      hUpdateHiddenUI();
+      return true;
+    });
+  }
+  function hVerifyStored(){
+    var sess = hGetSession();
+    if (!sess || !sess.token) return Promise.resolve(false);
+    if (sess.exp && Number(sess.exp) * 1000 <= Date.now()) {
+      hSetSession("", 0);
+      hiddenUnlocked = false;
+      hUpdateHiddenUI();
+      return Promise.resolve(false);
     }
-
-    function hMetaText(res){
-      return [
-        res.inputCount + " " + t("Kí tự gốc"),
-        res.inserted + " " + t("Đã chèn"),
-        res.suffixDistinct + " " + t("Đuôi ẩn"),
-        res.total + " codepoint"
-      ].join(" • ");
-    }
-
-    // ---------- DOM ----------
-    var hPanel = document.getElementById("hiddenPanel");
-    if (!hPanel) return;
-    var hInput = document.getElementById("hiddenInput");
-    var hModes = document.getElementById("hiddenModes");
-    var hGenBtn = document.getElementById("hiddenGenerate");
-    var hCopyBtn = document.getElementById("hiddenCopy");
-    var hClearBtn = document.getElementById("hiddenClear");
-    var hTermWrap = document.getElementById("hiddenTerminal");
-    var hTermBody = document.getElementById("hiddenTerminalBody");
-    var hResultWrap = document.getElementById("hiddenResultWrap");
-    var hOutput = document.getElementById("hiddenOutput");
-    var hMeta = document.getElementById("hiddenMeta");
-    var hAnalysis = document.getElementById("hiddenAnalysis");
-
-    var hState = {mode: "unisa", running: false, lastOutput: "", lastRes: null};
-    var hRunToken = 0;
-    var hTimers = [];
-
-    function hClearTimers(){
-      hTimers.forEach(function(id){ clearTimeout(id); });
-      hTimers = [];
-    }
-    function hLater(fn, ms){
-      var id = setTimeout(fn, ms);
-      hTimers.push(id);
-      return id;
-    }
-
-    function hTerminalLines(res){
-      var modeLabel = res.mode === "pad" ? "Dạng kí tự đệm" : "Dạng Unicode ẩn";
-      return [
-        {text: "> " + t("Khởi tạo môi trường ảo... OK"), cls: "ok", pause: 55},
-        {text: "> " + t("Đọc văn bản: {n} codepoint", {n: res.inputCount}), cls: "", pause: 45},
-        {text: "> " + t("Chế độ: {mode}", {mode: t(modeLabel)}), cls: "warn", pause: 55},
-        {text: "> " + t("Chèn kí tự ẩn sau từng chữ: {n} kí tự", {n: res.inserted}), cls: "ok", pause: 50},
-        {text: "> " + t("Sinh đuôi ẩn: {n} codepoint khác nhau", {n: res.suffixDistinct}), cls: "ok", pause: 55},
-        {text: "> " + t("Xáo trộn & mã hóa đuôi... 100%"), cls: "", pause: 45},
-        {text: "> " + t("Đóng gói kết quả: {n} codepoint", {n: res.total}), cls: "", pause: 50},
-        {text: "> " + t("HOÀN TẤT. Không gửi dữ liệu lên máy chủ."), cls: "ok", pause: 0}
-      ];
-    }
-
-    function hPlayTerminal(res, token, onDone){
-      var lines = hTerminalLines(res);
-      hTermBody.innerHTML = "";
-      var cmd = document.createElement("div");
-      cmd.innerHTML = '<span class="dim">ghost@noneobj</span>:<span class="warn">~</span>$ ./ghost-text --mode ' +
-        (res.mode === "pad" ? "arabic-pad" : "unicode-hidden") + '\n';
-      hTermBody.appendChild(cmd);
-      var lineIdx = 0;
-
-      function nextLine(){
-        if (token !== hRunToken) return;
-        if (lineIdx >= lines.length) {
-          var done = document.createElement("span");
-          done.className = "hidden-cursor-static";
-          hTermBody.appendChild(done);
-          if (onDone) onDone();
-          return;
-        }
-        var line = lines[lineIdx++];
-        var row = document.createElement("div");
-        var span = document.createElement("span");
-        if (line.cls) span.className = line.cls;
-        var cur = document.createElement("span");
-        cur.className = "h-cursor";
-        row.appendChild(span);
-        row.appendChild(cur);
-        hTermBody.appendChild(row);
-        hTermBody.scrollTop = hTermBody.scrollHeight;
-        var pos = 0;
-        function type(){
-          if (token !== hRunToken) return;
-          pos = Math.min(line.text.length, pos + 3);
-          span.textContent = line.text.slice(0, pos);
-          hTermBody.scrollTop = hTermBody.scrollHeight;
-          if (pos < line.text.length) {
-            hLater(type, 10);
-          } else {
-            if (cur.parentNode) cur.parentNode.removeChild(cur);
-            hLater(nextLine, line.pause != null ? line.pause : 60);
+    if (hiddenVerifying) return Promise.resolve(hiddenUnlocked);
+    hiddenVerifying = true;
+    return hApiJson("/hidden/verify", {device_id: DEVICE_ID, token: sess.token}).then(function(r){
+      hiddenVerifying = false;
+      if (r.ok && r.data && r.data.ok && r.data.engine_key) {
+        var exp = Number(r.data.expires_at || sess.exp || 0);
+        return hLoadEngine(r.data.engine_key).then(function(){
+          hiddenUnlocked = true;
+          hSetSession(sess.token, exp);
+          hScheduleExpiry(exp);
+          hUpdateHiddenUI();
+          return true;
+        });
+      }
+      if (r.network || r.status >= 500) {
+        return false;
+      }
+      hSetSession("", 0);
+      hiddenUnlocked = false;
+      hUpdateHiddenUI();
+      return false;
+    }).catch(function(){
+      hiddenVerifying = false;
+      return false;
+    });
+  }
+  function onHiddenMenuOpen(){
+    hUpdateHiddenUI();
+    if (hiddenUnlocked && hiddenEngineLoaded) return;
+    var sess = hGetSession();
+    if (sess && sess.token) {
+      if (!hiddenVerifying) {
+        hVerifyStored().then(function(ok){
+          if (!ok && !hiddenUnlocked && !hGetSession()) {
+            hSetGateMsg("Key admin đã hết hạn. Vui lòng nhập key mới.", false);
           }
+        });
+      }
+      return;
+    }
+    setTimeout(function(){
+      if (!hiddenUnlocked && hiddenKeyInput) {
+        try { hiddenKeyInput.focus(); } catch (e) {}
+      }
+    }, 220);
+  }
+  if (hiddenGateForm) {
+    hiddenGateForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var key = (hiddenKeyInput.value || "").trim();
+      if (!key) {
+        hSetGateMsg("Vui lòng nhập key admin.", false);
+        hiddenKeyInput.focus();
+        return;
+      }
+      hiddenUnlockBtn.disabled = true;
+      hSetGateMsg("Đang kiểm tra key admin...", false);
+      hApiJson("/hidden/unlock", {device_id: DEVICE_ID, key: key}).then(function(r){
+        if (r.ok && r.data && r.data.ok && r.data.engine_key) {
+          return hApplyAuth(r.data).then(function(){
+            hiddenKeyInput.value = "";
+            hSetGateMsg("Đã mở khoá Tạo Kí Tự Ẩn.", true);
+            showToast("Đã mở khoá Tạo Kí Tự Ẩn.");
+          });
         }
-        hLater(type, 15);
-      }
-      nextLine();
-    }
-
-    function hFinish(res, token){
-      if (token !== hRunToken) return;
-      hState.running = false;
-      hState.lastOutput = res.output;
-      hState.lastRes = res;
-      hOutput.value = res.output;
-      hMeta.textContent = hMetaText(res);
-      hResultWrap.classList.remove("hidden");
-      hAnalysis.innerHTML = hAnalysisHtml(res);
-      hAnalysis.classList.remove("hidden");
-      hGenBtn.disabled = false;
-      hCopyBtn.disabled = false;
-      showToast("Đã tạo kí tự ẩn! Đã sẵn sàng sao chép.");
-    }
-
-    function hGenerate(){
-      var text = hInput.value;
-      if (!text || !text.trim()) {
-        showToast("Vui lòng nhập văn bản cần chèn kí tự ẩn.");
-        hInput.focus();
-        return;
-      }
-      if (text.length > H_MAX_INPUT) {
-        showToast("Văn bản quá dài (tối đa 10.000 kí tự).");
-        return;
-      }
-      if (hState.running) return;
-      hState.running = true;
-      hClearTimers();
-      var token = ++hRunToken;
-      hGenBtn.disabled = true;
-      hCopyBtn.disabled = true;
-      hResultWrap.classList.add("hidden");
-      hAnalysis.classList.add("hidden");
-      hAnalysis.innerHTML = "";
-      hState.lastOutput = "";
-      hState.lastRes = null;
-      hTermWrap.classList.remove("hidden");
-      var res = hBuild(text, hState.mode);
-      hPlayTerminal(res, token, function(){
-        if (token !== hRunToken) return;
-        hFinish(res, token);
-      });
-    }
-
-    function hSetMode(mode, silent){
-      if (mode !== "pad" && mode !== "unisa") mode = "unisa";
-      var changed = hState.mode !== mode;
-      hState.mode = mode;
-      hModes.querySelectorAll(".hidden-mode").forEach(function(btn){
-        btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
-      });
-      if (!changed || silent) return;
-      hClearTimers();
-      hRunToken++;
-      hState.running = false;
-      hGenBtn.disabled = false;
-      if (hState.lastRes && hInput.value.trim()) {
-        hGenerate();
-      } else {
-        hCopyBtn.disabled = true;
-        hResultWrap.classList.add("hidden");
-        hAnalysis.classList.add("hidden");
-        hAnalysis.innerHTML = "";
-        hState.lastOutput = "";
-        if (hTermBody) hTermBody.innerHTML = "";
-        if (hTermWrap) hTermWrap.classList.add("hidden");
-      }
-    }
-
-    hModes.querySelectorAll(".hidden-mode").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        hSetMode(btn.getAttribute("data-mode"));
+        var msg = (r.data && r.data.message) || (r.network ? "Không kết nối được máy chủ, vui lòng thử lại." : "Key admin không hợp lệ hoặc không có quyền vào mục này.");
+        hSetGateMsg(msg, false);
+      }).catch(function(){
+        hSetGateMsg("Không giải mã được engine. Vui lòng thử lại.", false);
+      }).then(function(){
+        hiddenUnlockBtn.disabled = false;
+        hUpdateHiddenUI();
       });
     });
-    hGenBtn.addEventListener("click", hGenerate);
-    hCopyBtn.addEventListener("click", function(){
-      if (!hState.lastOutput) {
-        showToast("Chưa có kết quả để sao chép.");
-        return;
-      }
-      copyText(hState.lastOutput, "Đã sao chép kết quả!");
-    });
-    hClearBtn.addEventListener("click", function(){
-      hRunToken++;
-      hClearTimers();
-      hState.running = false;
-      hState.lastOutput = "";
-      hState.lastRes = null;
-      hInput.value = "";
-      hOutput.value = "";
-      hGenBtn.disabled = false;
-      hCopyBtn.disabled = true;
-      hResultWrap.classList.add("hidden");
-      hAnalysis.classList.add("hidden");
-      hAnalysis.innerHTML = "";
-      hTermWrap.classList.add("hidden");
-      hTermBody.innerHTML = "";
-      hMeta.textContent = "";
-      showToast("Đã xóa nội dung.");
-      hInput.focus();
-    });
-    hInput.addEventListener("keydown", function(e){
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        e.preventDefault();
-        hGenerate();
-      }
-    });
-    var hLangSel = document.getElementById("langSelect");
-    if (hLangSel) {
-      hLangSel.addEventListener("change", function(){
-        if (hState.lastRes && !hState.running) {
-          hMeta.textContent = hMetaText(hState.lastRes);
-          hAnalysis.innerHTML = hAnalysisHtml(hState.lastRes);
-        }
-      });
-    }
-  })();
-
+  }
+  if (hiddenGateEl && hGetSession()) {
+    hVerifyStored().catch(function(){});
+  } else {
+    hUpdateHiddenUI();
+  }
+  setInterval(function(){
+    if (hiddenUnlocked && document.visibilityState === "visible") hVerifyStored();
+  }, 120000);
 })();
 </script>
 </body>
