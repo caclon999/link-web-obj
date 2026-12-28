@@ -4,23 +4,43 @@
 <script>
 (() => {
   const LINK_FILE = "https://raw.githubusercontent.com/caclon999/link-web-obj/main/link.txt";
+  const OFFLINE_MSG = "Chủ máy đang tắt hoặc link công khai đã hết hạn. Vui lòng thử lại sau.";
   let apiBasePromise;
-  window.getApiBase = function(){
+  window.getApiBase = function(forceRefresh){
+    if (forceRefresh) apiBasePromise = null;
     if (!apiBasePromise) {
       apiBasePromise = fetch(LINK_FILE + "?t=" + Date.now(), {cache:"no-store"})
         .then(r => { if (!r.ok) throw new Error("Không đọc được link.txt trên GitHub"); return r.text(); })
         .then(t => {
           const u = t.trim().split(/\s+/)[0].replace(/\/$/, "");
-          if (!/^https:\/\/[a-z0-9.-]+\.trycloudflare\.com$/i.test(u)) throw new Error("link.txt không chứa Cloudflare URL hợp lệ");
+          // App ghi OFFLINE khi tunnel đã chết -> báo rõ thay vì để trình duyệt báo NXDOMAIN.
+          if (/^offline$/i.test(u)) throw new Error(OFFLINE_MSG);
+          if (!/^https:\/\/[a-z0-9.-]+\.(?:trycloudflare\.com|lhr\.life|localhost\.run|pinggy-free\.link|pinggy\.net)$/i.test(u)) throw new Error("link.txt không chứa URL tunnel hợp lệ");
           window.API_BASE = u;
           return u;
-        });
+        })
+        .catch(err => { apiBasePromise = null; throw err; });
     }
     return apiBasePromise;
   };
   window.apiFetch = async function(path, options){
     const base = await window.getApiBase();
-    return fetch(base + path, options || {});
+    let res;
+    try {
+      res = await fetch(base + path, options || {});
+    } catch (err) {
+      // Có thể tunnel vừa đổi link -> đọc lại link.txt một lần rồi thử lại.
+      let fresh;
+      try { fresh = await window.getApiBase(true); } catch (e2) { throw e2; }
+      return fetch(fresh + path, options || {});
+    }
+    if (res.status === 530 || res.status === 502) {
+      // Cloudflare trả 530 khi quick tunnel đã chết; thử đọc link.txt mới.
+      let fresh = null;
+      try { fresh = await window.getApiBase(true); } catch (e2) { throw e2; }
+      if (fresh && fresh !== base) return fetch(fresh + path, options || {});
+    }
+    return res;
   };
   window.addEventListener("DOMContentLoaded", () => {
     window.getApiBase().catch(err => console.error("API URL:", err));
@@ -1424,6 +1444,7 @@ footer b{color:#c4d3e6;font-weight:700}
     "KEY ĐÃ HẾT HẠN": "KEY EXPIRED",
     "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.": "Device is not activated. Enter the key provided by admin.",
     "Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.": "Could not check device status. Check your connection and try again.",
+    "Chủ máy đang tắt hoặc link công khai đã hết hạn. Vui lòng thử lại sau.": "The host is offline or the public link has expired. Please try again later.",
     "Đã sao chép mã thiết bị!": "Device ID copied!",
     "Vui lòng nhập key do admin cấp.": "Please enter the key provided by admin.",
     "Đang kiểm tra key...": "Checking key...",
@@ -1616,6 +1637,7 @@ footer b{color:#c4d3e6;font-weight:700}
     "KEY ĐÃ HẾT HẠN": "KUNCI KEDALUWARSA",
     "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.": "Perangkat belum diaktifkan. Masukkan kunci dari admin.",
     "Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.": "Tidak dapat memeriksa status perangkat. Periksa koneksi dan coba lagi.",
+    "Chủ máy đang tắt hoặc link công khai đã hết hạn. Vui lòng thử lại sau.": "Pemilik sedang offline atau tautan publik sudah kedaluwarsa. Silakan coba lagi nanti.",
     "Đã sao chép mã thiết bị!": "ID perangkat tersalin!",
     "Vui lòng nhập key do admin cấp.": "Silakan masukkan kunci dari admin.",
     "Đang kiểm tra key...": "Memeriksa kunci...",
@@ -2289,7 +2311,8 @@ footer b{color:#c4d3e6;font-weight:700}
       }
     } catch (e) {
       if (!isActivated) {
-        showLock("Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.");
+        const offline = e && e.message && e.message.indexOf("Chủ máy đang tắt") === 0;
+        showLock(offline ? e.message : "Không kiểm tra được trạng thái thiết bị. Vui lòng kiểm tra kết nối và thử lại.");
       }
     }
   }
@@ -2330,7 +2353,8 @@ footer b{color:#c4d3e6;font-weight:700}
       }
     } catch (e) {
       lockMsgBottom.className = "lock-msg";
-      lockMsgBottom.textContent = t("Không kết nối được máy chủ, vui lòng thử lại.");
+      const offline = e && e.message && e.message.indexOf("Chủ máy đang tắt") === 0;
+      lockMsgBottom.textContent = t(offline ? e.message : "Không kết nối được máy chủ, vui lòng thử lại.");
     }
     activateBtn.disabled = false;
   });
