@@ -30,7 +30,7 @@
           const u = t.trim().split(/\s+/)[0].replace(/\/$/, "");
           // App ghi OFFLINE khi tunnel đã chết -> báo rõ thay vì để trình duyệt báo NXDOMAIN.
           if (/^offline$/i.test(u)) throw new Error(OFFLINE_MSG);
-          if (!/^https:\/\/[a-z0-9.-]+\.(?:trycloudflare\.com|lhr\.life|localhost\.run|pinggy-free\.link|pinggy\.net)$/i.test(u)) throw new Error("link.txt không chứa URL tunnel hợp lệ");
+          if (!/^https:\/\/[a-z0-9.-]+\.(?:trycloudflare\.com|serveousercontent\.com|lhr\.life|localhost\.run|pinggy-free\.link|pinggy\.net)$/i.test(u)) throw new Error("link.txt không chứa URL tunnel hợp lệ");
           window.API_BASE = u;
           return u;
         })
