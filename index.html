@@ -584,7 +584,16 @@ select.auto-input{
 .auto-item.win{border-left-color:#34d399;background:linear-gradient(110deg,rgba(52,211,153,.1),rgba(10,17,32,.72) 70%)}
 .auto-item.lose{border-left-color:#fb7185;background:linear-gradient(110deg,rgba(251,113,133,.09),rgba(10,17,32,.72) 70%)}
 .auto-item.unknown{border-left-color:#a78bfa;background:linear-gradient(110deg,rgba(167,139,250,.11),rgba(10,17,32,.72) 70%)}
-.auto-item-msg{font-size:12.5px;font-weight:900;color:#e8f3ff;line-height:1.4;word-break:break-word;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.auto-item-acc{display:flex;align-items:center;gap:7px;min-width:0;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,.09)}
+.auto-item-avatar{width:26px;height:26px;flex:0 0 26px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#1e3a5f,#111c33);border:1px solid rgba(34,211,238,.35);font-size:11px;font-weight:900;color:#a5f3fc;line-height:1}
+.auto-item-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.auto-item-acc-info{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.28}
+.auto-item-acc-name{display:block;font-size:11.5px;font-weight:900;color:#f0f8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-item-acc-user{display:block;font-size:9.5px;font-weight:700;color:#8fa6c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-item-host{display:flex;align-items:center;gap:6px;min-width:0;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,.1)}
+.auto-item-avatar.host{width:22px;height:22px;flex:0 0 22px;border-color:rgba(244,114,182,.35);background:linear-gradient(140deg,#3a1d3a,#151022);font-size:10px}
+.auto-item-live-tag{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:999px;font-style:normal;font-size:7px;font-weight:900;letter-spacing:.5px;vertical-align:1px;border:1px solid rgba(244,114,182,.32);background:rgba(244,114,182,.12);color:#f9a8d4}
+.auto-item-msg{font-size:12.5px;font-weight:900;color:#e8f3ff;line-height:1.4;word-break:break-word;display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:6px}
 .auto-item.win .auto-item-msg{color:#86efac}
 .auto-item.lose .auto-item-msg{color:#fda4af}
 .auto-item.unknown .auto-item-msg{color:#c4b5fd}
@@ -4110,6 +4119,54 @@ select.auto-input{
       autoRunBadge.textContent = running ? "ĐANG CHẠY" : "ĐANG TẮT";
       autoRunBadge.classList.toggle("on", running);
     }
+    const autoAccMap = {};
+    (Array.isArray(data.accounts) ? data.accounts : []).forEach(function(a){
+      if (!a) return;
+      const p = a.profile || {};
+      let uname = String(p.username || a.username || a.account || a.label || "").replace(/^@/, "");
+      const nick = String(p.nickname || p.name || uname || "Tài khoản");
+      const av = String(p.avatar || "");
+      const info = {name: nick || uname || "Tài khoản", username: uname, avatar: av};
+      [a.account, a.label].forEach(function(k){
+        k = String(k || "");
+        if (k) autoAccMap[k] = info;
+      });
+      if (uname) autoAccMap["@" + uname] = info;
+    });
+    function autoAccRow(accountLabel){
+      const key = String(accountLabel || "");
+      if (!key) return "";
+      const info = autoAccMap[key] || {name: key.replace(/^@/, ""), username: key.replace(/^@/, ""), avatar: ""};
+      const nm = info.name || info.username || key;
+      return '<div class="auto-item-acc">' +
+        '<span class="auto-item-avatar">' + autoAvatarHtml(info.avatar, nm) + '</span>' +
+        '<span class="auto-item-acc-info">' +
+          '<b class="auto-item-acc-name" title="' + esc(nm) + '">' + esc(nm) + '</b>' +
+          '<span class="auto-item-acc-user">@' + esc(info.username || key.replace(/^@/, "")) + '</span>' +
+        '</span>' +
+      '</div>';
+    }
+    function autoAvatarHtml(avatar, name){
+      const nm = String(name || "?").trim() || "?";
+      const initial = nm.charAt(0).toUpperCase() || "?";
+      return avatar
+        ? '<img src="' + esc(avatar) + '" alt="' + esc(nm) + '" loading="lazy" referrerpolicy="no-referrer">'
+        : esc(initial);
+    }
+    function autoHostRow(name, username, avatar, fallbackHandle){
+      const u = String(username || fallbackHandle || "").replace(/^@/, "").trim();
+      let n = String(name || "").trim();
+      if (!n && !u) return "";
+      if (!n) n = u || "LIVE";
+      const handle = "@" + (u || "live");
+      return '<div class="auto-item-host">' +
+        '<span class="auto-item-avatar host">' + autoAvatarHtml(avatar, n) + '</span>' +
+        '<span class="auto-item-acc-info">' +
+          '<b class="auto-item-acc-name" title="' + esc(n) + '">' + esc(n) + '<em class="auto-item-live-tag">LIVE</em></b>' +
+          '<span class="auto-item-acc-user">' + esc(handle) + '</span>' +
+        '</span>' +
+      '</div>';
+    }
     if (autoAccount) {
       const accounts = Array.isArray(data.accounts) ? data.accounts : [];
       const label = data.account_label || "";
@@ -4194,11 +4251,11 @@ select.auto-input{
           if (p.method_label) parts.push(p.method_label);
           parts.push("còn " + autoRemainText(p.remaining_seconds));
           if (p.tries) parts.push("kiểm tra " + Number(p.tries) + " lần");
-          const handle = p.handle ? ("@" + p.handle) : "LIVE";
-          const acc = p.account ? (esc(p.account) + ' • ') : '';
           return '<div class="auto-item">' +
+            autoAccRow(p.account) +
             '<div class="auto-item-msg"><img class="auto-item-ic" src="goody-bag.jpg" alt="">' + esc(String(p.coins || 0)) + ' Xu</div>' +
-            '<div class="auto-item-meta">' + acc + esc(handle) + ' • ' + esc(parts.join(" • ")) + '</div>' +
+            autoHostRow(p.anchor_name, p.anchor_username || p.handle, p.anchor_avatar, p.handle) +
+            '<div class="auto-item-meta">' + esc(parts.join(" • ")) + '</div>' +
             '</div>';
         }).join("");
       }
@@ -4214,14 +4271,14 @@ select.auto-input{
           const won = !!r.won;
           const msg = r.message || (won ? ("Nhận đc " + Number(r.coins || 0) + " Xu") : "Nịt r");
           const meta = [];
-          if (r.account) meta.push(r.account);
-          if (r.handle) meta.push("@" + r.handle);
           if (r.method_label) meta.push(r.method_label);
           if (r.bag_coins) meta.push("Túi " + r.bag_coins + " Xu");
           const tm = autoTimeText(r.t);
           if (tm) meta.push(tm);
           return '<div class="auto-item ' + (won ? "win" : "lose") + '">' +
+            autoAccRow(r.account) +
             '<div class="auto-item-msg">' + (won ? "🏆 " : "💀 ") + esc(String(msg)) + '</div>' +
+            autoHostRow(r.anchor_name, r.anchor_username || r.handle, r.anchor_avatar, r.handle) +
             '<div class="auto-item-meta">' + esc(meta.join(" • ")) + '</div>' +
             '</div>';
         }).join("");
