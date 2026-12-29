@@ -1460,21 +1460,35 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
 @media(max-width:420px){.auto-filter-grid{grid-template-columns:1fr}.auto-field-wide{grid-column:span 1}}
 .auto-account{margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,255,170,.2);background:rgba(0,255,170,.06);font-size:10.5px;font-weight:800;color:#9dffdc}
 .auto-account.multi{padding:0;border:0;background:transparent;font-size:inherit;font-weight:inherit}
-.auto-acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:9px;margin-top:10px}
-.auto-acc-card{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:14px;border:1px solid rgba(0,255,170,.22);background:linear-gradient(135deg,rgba(9,22,34,.92),rgba(11,17,32,.84));box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,217,255,.05);min-width:0}
-.auto-acc-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;overflow:hidden;border:2px solid rgba(0,255,170,.45);box-shadow:0 0 16px rgba(0,255,170,.22);background:linear-gradient(135deg,#00d9ff,#7c5cff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#06131f}
+.auto-acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:10px}
+.auto-acc-card{position:relative;overflow:hidden;padding:13px 13px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(120% 90% at 0% 0%,rgba(37,244,238,.13),transparent 46%),radial-gradient(110% 90% at 100% 100%,rgba(254,44,85,.11),transparent 46%),linear-gradient(155deg,rgba(20,23,36,.97),rgba(9,12,22,.97));box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;min-width:0}
+.auto-acc-card:hover{transform:translateY(-2px);border-color:rgba(37,244,238,.3);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 22px rgba(37,244,238,.08)}
+.auto-acc-top{display:flex;align-items:center;gap:12px;min-width:0}
+.auto-acc-avatar{width:60px;height:60px;flex:0 0 60px;border-radius:50%;padding:2.5px;background:conic-gradient(from 210deg,#25f4ee,#7c5cff,#fe2c55,#ffd36e,#25f4ee);box-shadow:0 0 18px rgba(37,244,238,.24)}
+.auto-acc-avatar-in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#0b1220;border:2px solid #0a0e18;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#bff7ff}
 .auto-acc-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.auto-acc-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
-.auto-acc-name{font-size:12px;font-weight:900;color:#eafcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auto-acc-username{font-size:9.5px;font-weight:800;color:#7fe7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auto-acc-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
-.auto-acc-cell{padding:5px 7px;border-radius:9px;border:1px solid rgba(124,144,170,.18);background:rgba(5,11,22,.55);min-width:0}
-.auto-acc-cell span{display:block;font-size:7px;font-weight:900;letter-spacing:.5px;color:#84a2bf;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auto-acc-cell b{display:block;margin-top:1px;font-size:11px;font-weight:900;color:#9dffdc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auto-acc-cell.coin b{color:#ffe28a}
-.auto-acc-cell.level b{color:#ffa8c0}
-.auto-acc-checking{display:flex;align-items:center;gap:9px;margin-top:10px;padding:12px;border-radius:12px;border:1px dashed rgba(0,217,255,.3);background:rgba(0,217,255,.05);color:#bfefff;font-size:11px;font-weight:800}
-.auto-acc-spin{width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:2px solid rgba(0,217,255,.25);border-top-color:#00d9ff;animation:autoSpin .8s linear infinite}
+.auto-acc-id{min-width:0;flex:1}
+.auto-acc-name-row{display:flex;align-items:center;gap:6px;min-width:0}
+.auto-acc-name{font-size:14.5px;font-weight:900;color:#f4fbff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.1px}
+.auto-acc-level-badge{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;padding:2px 7px 2px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(110deg,rgba(37,244,238,.22),rgba(254,44,85,.22));color:#fff;font-size:9px;font-weight:900;letter-spacing:.2px;line-height:1.2;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.auto-acc-level-badge img{width:16px;height:16px;object-fit:contain;display:block}
+.auto-acc-level-badge .auto-acc-badge-fallback{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+.auto-acc-username{margin-top:3px;font-size:10.5px;font-weight:800;color:#93a9c1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-acc-tag{display:inline-block;margin-top:5px;padding:1px 6px;border-radius:999px;border:1px solid rgba(37,244,238,.22);background:rgba(37,244,238,.07);color:#8defff;font-size:7.5px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.auto-acc-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.auto-acc-stat{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);min-width:0}
+.auto-acc-stat-ic{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;font-weight:900}
+.auto-acc-coin .auto-acc-stat-ic{background:radial-gradient(circle at 32% 28%,#fff3b0,#ffcc33 45%,#e89b0c);color:#7a4a00;border:1px solid rgba(255,243,176,.7);box-shadow:0 0 12px rgba(255,204,51,.38),inset 0 -2px 3px rgba(122,74,0,.3)}
+.auto-acc-level .auto-acc-stat-ic{background:rgba(37,244,238,.12);border:1px solid rgba(37,244,238,.35);box-shadow:0 0 10px rgba(37,244,238,.16)}
+.auto-acc-level .auto-acc-stat-ic img{width:100%;height:100%;object-fit:contain;display:block}
+.auto-acc-stat-body{min-width:0;flex:1}
+.auto-acc-stat-label{display:block;font-size:7.5px;font-weight:900;letter-spacing:.55px;color:#8ba0b8;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-acc-stat b{display:block;margin-top:1px;font-size:13px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.auto-acc-stat b em{font-style:normal;font-size:9px;font-weight:800;opacity:.78;margin-left:2px}
+.auto-acc-coin b{color:#ffe28a}
+.auto-acc-level b{color:#8ff7ff}
+.auto-acc-checking{display:flex;align-items:center;gap:9px;margin-top:10px;padding:13px;border-radius:14px;border:1px dashed rgba(37,244,238,.3);background:rgba(37,244,238,.05);color:#bfefff;font-size:11px;font-weight:800}
+.auto-acc-spin{width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:2px solid rgba(37,244,238,.25);border-top-color:#25f4ee;animation:autoSpin .8s linear infinite}
 @keyframes autoSpin{to{transform:rotate(360deg)}}
 .auto-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
 .auto-stat{
@@ -4663,21 +4677,41 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
           const name = String(p.nickname || p.name || username || "Tài khoản");
           const avatar = String(p.avatar || "");
           const initial = (name || username || "?").trim().charAt(0).toUpperCase() || "?";
+          const levelIcon = String(p.level_icon || "");
           const coins = (p.coins === null || p.coins === undefined || p.coins === "") ? 0 : Number(p.coins);
           const level = (p.level === null || p.level === undefined || p.level === "") ? 0 : Number(p.level);
-          const coinsText = isFinite(coins) ? (coins.toLocaleString("vi-VN") + " Xu") : "—";
-          const levelText = isFinite(level) ? ("Lv." + level) : "—";
+          const coinsText = isFinite(coins) ? Math.round(coins).toLocaleString("vi-VN") : "—";
+          let levelText = String(p.level_text || "").trim();
+          if (!levelText) levelText = level > 0 ? ("Cấp " + level) : "Chưa có cấp";
           const avatarHtml = avatar
             ? '<img src="' + esc(avatar) + '" alt="' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer">'
             : esc(initial);
+          const badgeIconHtml = levelIcon
+            ? '<img src="' + esc(levelIcon) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+            : '<span class="auto-acc-badge-fallback">★</span>';
+          const statIconHtml = levelIcon
+            ? '<img src="' + esc(levelIcon) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+            : '<span>★</span>';
           return '<div class="auto-acc-card">' +
-            '<div class="auto-acc-avatar">' + avatarHtml + '</div>' +
-            '<div class="auto-acc-body">' +
-              '<div class="auto-acc-name" title="Tên">' + esc(name) + '</div>' +
-              '<div class="auto-acc-username" title="Username">@' + esc(username) + '</div>' +
-              '<div class="auto-acc-meta">' +
-                '<div class="auto-acc-cell coin"><span>Số Xu Trong TK</span><b>' + esc(coinsText) + '</b></div>' +
-                '<div class="auto-acc-cell level"><span>Acc LEVEL</span><b>' + esc(levelText) + '</b></div>' +
+            '<div class="auto-acc-top">' +
+              '<div class="auto-acc-avatar"><div class="auto-acc-avatar-in">' + avatarHtml + '</div></div>' +
+              '<div class="auto-acc-id">' +
+                '<div class="auto-acc-name-row">' +
+                  '<span class="auto-acc-name" title="Tên">' + esc(name) + '</span>' +
+                  '<span class="auto-acc-level-badge" title="Acc LEVEL">' + badgeIconHtml + '<span>' + esc(levelText) + '</span></span>' +
+                '</div>' +
+                '<div class="auto-acc-username" title="Username">@' + esc(username) + '</div>' +
+                '<div class="auto-acc-tag">TikTok LIVE</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="auto-acc-stats">' +
+              '<div class="auto-acc-stat auto-acc-coin">' +
+                '<span class="auto-acc-stat-ic">₫</span>' +
+                '<div class="auto-acc-stat-body"><span class="auto-acc-stat-label">Số Xu Trong TK</span><b>' + esc(coinsText) + '<em>Xu</em></b></div>' +
+              '</div>' +
+              '<div class="auto-acc-stat auto-acc-level">' +
+                '<span class="auto-acc-stat-ic">' + statIconHtml + '</span>' +
+                '<div class="auto-acc-stat-body"><span class="auto-acc-stat-label">Acc LEVEL</span><b>' + esc(levelText) + '</b></div>' +
               '</div>' +
             '</div>' +
           '</div>';
