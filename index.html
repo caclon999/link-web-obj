@@ -546,6 +546,28 @@ select.auto-input{
 .auto-acc-checking{display:flex;align-items:center;gap:9px;margin-top:0;padding:14px;border-radius:14px;border:1px dashed rgba(34,211,238,.26);background:rgba(34,211,238,.05);color:#bfefff;font-size:11.5px;font-weight:700}
 .auto-acc-spin{width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:2px solid rgba(34,211,238,.22);border-top-color:#22d3ee;animation:spin .8s linear infinite}
 
+/* Admin gate dùng chung cho các mục admin */
+.admin-gate-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.admin-gate-form .hidden-input{flex:1 1 210px;min-width:0;height:46px;resize:none;padding:0 13px}
+.admin-gate-form .hidden-btn{flex:0 0 auto;min-width:128px}
+
+/* Bug túi Super Fan (túi mini) */
+.sf-panel{
+  background:
+    radial-gradient(90% 50% at 100% 0%,rgba(244,114,182,.1),transparent 55%),
+    radial-gradient(80% 45% at 0% 100%,rgba(139,92,246,.09),transparent 55%),
+    linear-gradient(180deg,rgba(14,23,41,.96),rgba(8,14,27,.96));
+  border-color:rgba(244,114,182,.2);
+}
+.sf-title-ic{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(140deg,rgba(244,114,182,.24),rgba(139,92,246,.24));border:1px solid rgba(244,114,182,.35);font-size:13px;line-height:1}
+.sf-link-label{margin-top:13px}
+.sf-link-input{height:46px;font-size:12px;font-family:var(--mono);padding:0 12px}
+.sf-rule{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,114,182,.26);background:rgba(244,114,182,.07);color:#fbcfe8;font-size:11px;font-weight:600;line-height:1.6}
+.sf-rule-ic{flex:0 0 auto;font-size:14px;line-height:1.3}
+.sf-rule b{color:#fff0f7;font-weight:900}
+.sf-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.auto-stat.sf-stat-coins{--c:#fde68a;--soft:rgba(251,191,36,.12)}
+
 /* Stats */
 .auto-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
 .auto-stat{
@@ -1038,6 +1060,11 @@ select.auto-input{
         <span class="menu-body"><span class="menu-label">Tạo Kí Tự Ẩn</span></span>
         <span class="menu-chevron" aria-hidden="true">›</span>
       </button>
+      <button id="menuSf" class="menu-item" type="button" style="--i:3">
+        <span class="ic">💎</span>
+        <span class="menu-body"><span class="menu-label">Bug Túi Super Fan (Túi Mini)</span></span>
+        <span class="menu-chevron" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="drawer-section-head soon-head">
       <span class="drawer-sub drawer-sub-soon">Sắp ra mắt</span>
@@ -1209,6 +1236,18 @@ select.auto-input{
       </div>
       <div id="autoRunBadge" class="auto-badge">ĐANG TẮT</div>
     </div>
+    <div id="autoGate" class="hidden-gate">
+      <div class="hidden-gate-badge">🔒 ADMIN ONLY</div>
+      <h3 class="hidden-gate-title">KHU VỰC CHỈ DÀNH CHO ADMIN</h3>
+      <p class="hidden-gate-sub">Chỉ admin mới được phép vào Tự động tham gia túi. Nhập key admin do quản trị viên cấp để mở khoá.</p>
+      <form id="autoUnlockForm" class="admin-gate-form" autocomplete="off">
+        <input id="autoKeyInput" class="hidden-input" type="text" autocomplete="off" spellcheck="false" placeholder="Nhập key admin...">
+        <button id="autoUnlockBtn" class="hidden-btn primary" type="submit"><span class="ic">🔓</span> <span>MỞ KHOÁ</span></button>
+      </form>
+      <div id="autoGateMsg" class="hidden-gate-msg"></div>
+      <div class="hidden-gate-note">Mã hoá engine: AES-GCM • Khoá theo thiết bị • Có thời hạn • Thu hồi được</div>
+    </div>
+    <div id="autoBody" class="hidden">
     <div class="auto-cookie-box">
       <label class="auto-label" for="autoCookieInput">DANH SÁCH COOKIE TIKTOK • mỗi dòng 1 cookie • mã hoá AES-GCM trong bộ nhớ, không trả ra client</label>
       <textarea id="autoCookieInput" class="auto-cookie-input" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán cookie TikTok vào đây, mỗi dòng 1 cookie..."></textarea>
@@ -1268,6 +1307,71 @@ select.auto-input{
     <div class="auto-block">
       <div class="auto-block-head"><span>📡 NHẬT KÝ HOẠT ĐỘNG</span></div>
       <div id="autoEvents" class="auto-events"><div class="auto-empty">Chưa có hoạt động.</div></div>
+    </div>
+    </div>
+  </section>
+  <section id="sfPanel" class="panel auto-panel sf-panel hidden">
+    <div class="auto-head">
+      <div>
+        <div class="auto-eyebrow">// SUPER FAN BUG • TÚI MINI • COMMENT + EMOTE • 3 GIÂY</div>
+        <h2 class="auto-title"><span class="sf-title-ic" aria-hidden="true">💎</span>Bug Túi Super Fan (Túi Mini)</h2>
+        <p class="auto-sub" id="sfStatusText">Chưa bắt đầu.</p>
+      </div>
+      <div id="sfRunBadge" class="auto-badge">ĐANG TẮT</div>
+    </div>
+    <div id="sfGate" class="hidden-gate">
+      <div class="hidden-gate-badge">🔒 ADMIN ONLY</div>
+      <h3 class="hidden-gate-title">KHU VỰC CHỈ DÀNH CHO ADMIN</h3>
+      <p class="hidden-gate-sub">Chỉ admin mới được phép vào Bug túi Super Fan (túi mini). Nhập key admin do quản trị viên cấp để mở khoá.</p>
+      <form id="sfUnlockForm" class="admin-gate-form" autocomplete="off">
+        <input id="sfKeyInput" class="hidden-input" type="text" autocomplete="off" spellcheck="false" placeholder="Nhập key admin...">
+        <button id="sfUnlockBtn" class="hidden-btn primary" type="submit"><span class="ic">🔓</span> <span>MỞ KHOÁ</span></button>
+      </form>
+      <div id="sfGateMsg" class="hidden-gate-msg"></div>
+      <div class="hidden-gate-note">Mã hoá engine: AES-GCM • Khoá theo thiết bị • Có thời hạn • Thu hồi được</div>
+    </div>
+    <div id="sfBody" class="hidden">
+      <div class="auto-cookie-box">
+        <label class="auto-label" for="sfCookieInput">1. COOKIE TIKTOK • 1 tài khoản • mã hoá AES-GCM trong bộ nhớ, không trả ra client</label>
+        <textarea id="sfCookieInput" class="auto-cookie-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán cookie TikTok vào đây..."></textarea>
+        <label class="auto-label sf-link-label" for="sfLinkInput">2. LINK LIVE MỤC TIÊU CẦN BUG</label>
+        <input id="sfLinkInput" class="auto-input sf-link-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán link LIVE TikTok mục tiêu vào đây...">
+        <div class="sf-rule">
+          <span class="sf-rule-ic" aria-hidden="true">⏱</span>
+          <span><b>Quy tắc 3 giây:</b> nếu túi còn <b>dưới 3s hoặc đúng 3s</b> =&gt; tham gia dứt khoát (gửi bình luận thật kèm nhãn dán rồi signup ngay). Túi còn trên 3s thì chưa tham gia, chờ đến khi còn ≤ 3s.</span>
+        </div>
+        <div class="auto-actions">
+          <button id="sfStartBtn" class="auto-btn primary" type="button">▶ BẮT ĐẦU</button>
+          <button id="sfStopBtn" class="auto-btn danger" type="button">■ DỪNG</button>
+          <button id="sfRefreshBtn" class="auto-btn ghost" type="button">↻ LÀM MỚI</button>
+        </div>
+        <div class="auto-hint">Quét túi trong LIVE mục tiêu giống Tự động tham gia túi. Chỉ xử lý túi dạng bình luận (Super Fan / túi mini): gửi bình luận thật kèm nhãn dán (emote) rồi signup ngay trong 3 giây cuối trước khi túi mở. Sau khi túi mở sẽ quét winner_list để xem nhận được bao nhiêu Xu.</div>
+      </div>
+      <div id="sfAccount" class="auto-account hidden"></div>
+      <div class="auto-stats sf-stats">
+        <div class="auto-stat stat-attempted"><span class="auto-stat-ic" aria-hidden="true">◎</span><b id="sfStatAttempted">0</b><span class="auto-stat-label">Đã thử</span></div>
+        <div class="auto-stat stat-joined"><span class="auto-stat-ic" aria-hidden="true">✓</span><b id="sfStatJoined">0</b><span class="auto-stat-label">Đã tham gia</span></div>
+        <div class="auto-stat stat-pending"><span class="auto-stat-ic" aria-hidden="true">◔</span><b id="sfStatPending">0</b><span class="auto-stat-label">Chờ mở</span></div>
+        <div class="auto-stat stat-won"><span class="auto-stat-ic" aria-hidden="true">★</span><b id="sfStatWon">0</b><span class="auto-stat-label">Thắng</span></div>
+        <div class="auto-stat stat-lost"><span class="auto-stat-ic" aria-hidden="true">✕</span><b id="sfStatLost">0</b><span class="auto-stat-label">Nịt</span></div>
+        <div class="auto-stat stat-unknown"><span class="auto-stat-ic" aria-hidden="true">?</span><b id="sfStatUnknown">0</b><span class="auto-stat-label">Chưa rõ</span></div>
+        <div class="auto-stat stat-skipped"><span class="auto-stat-ic" aria-hidden="true">↷</span><b id="sfStatSkipped">0</b><span class="auto-stat-label">Bỏ qua</span></div>
+        <div class="auto-stat sf-stat-coins"><span class="auto-stat-ic" aria-hidden="true">₫</span><b id="sfStatCoins">0</b><span class="auto-stat-label">Xu nhận được</span></div>
+      </div>
+      <div class="auto-grid">
+        <div class="auto-block auto-pending-block">
+          <div class="auto-block-head"><span><img class="auto-inline-ic" src="goody-bag.jpg" alt="">TÚI ĐANG CHỜ MỞ</span><span id="sfPendingCount" class="auto-count">0</span></div>
+          <div id="sfPending" class="auto-list"><div class="auto-empty">Chưa có túi nào đang chờ mở.</div></div>
+        </div>
+        <div class="auto-block auto-results-block">
+          <div class="auto-block-head"><span>🏆 KẾT QUẢ</span><span id="sfResultCount" class="auto-count">0</span></div>
+          <div id="sfResults" class="auto-list"><div class="auto-empty">Chưa có kết quả. Kết quả sẽ hiện sau khi túi mở.</div></div>
+        </div>
+      </div>
+      <div class="auto-block">
+        <div class="auto-block-head"><span>📡 NHẬT KÝ HOẠT ĐỘNG</span></div>
+        <div id="sfEvents" class="auto-events"><div class="auto-empty">Chưa có hoạt động.</div></div>
+      </div>
     </div>
   </section>
   <section id="hiddenPanel" class="panel hidden-panel hidden">
@@ -2169,6 +2273,41 @@ select.auto-input{
   const menuBot = document.getElementById("menuBot");
   const menuHidden = document.getElementById("menuHidden");
   const menuAutoCoins = document.getElementById("menuAutoCoins");
+  const menuSf = document.getElementById("menuSf");
+  const sfPanel = document.getElementById("sfPanel");
+  const autoGateEl = document.getElementById("autoGate");
+  const autoBodyEl = document.getElementById("autoBody");
+  const autoUnlockForm = document.getElementById("autoUnlockForm");
+  const autoKeyInput = document.getElementById("autoKeyInput");
+  const autoUnlockBtn = document.getElementById("autoUnlockBtn");
+  const autoGateMsg = document.getElementById("autoGateMsg");
+  const sfGateEl = document.getElementById("sfGate");
+  const sfBodyEl = document.getElementById("sfBody");
+  const sfUnlockForm = document.getElementById("sfUnlockForm");
+  const sfKeyInput = document.getElementById("sfKeyInput");
+  const sfUnlockBtn = document.getElementById("sfUnlockBtn");
+  const sfGateMsg = document.getElementById("sfGateMsg");
+  const sfStatusText = document.getElementById("sfStatusText");
+  const sfRunBadge = document.getElementById("sfRunBadge");
+  const sfCookieInput = document.getElementById("sfCookieInput");
+  const sfLinkInput = document.getElementById("sfLinkInput");
+  const sfStartBtn = document.getElementById("sfStartBtn");
+  const sfStopBtn = document.getElementById("sfStopBtn");
+  const sfRefreshBtn = document.getElementById("sfRefreshBtn");
+  const sfAccount = document.getElementById("sfAccount");
+  const sfStatAttempted = document.getElementById("sfStatAttempted");
+  const sfStatJoined = document.getElementById("sfStatJoined");
+  const sfStatPending = document.getElementById("sfStatPending");
+  const sfStatWon = document.getElementById("sfStatWon");
+  const sfStatLost = document.getElementById("sfStatLost");
+  const sfStatUnknown = document.getElementById("sfStatUnknown");
+  const sfStatSkipped = document.getElementById("sfStatSkipped");
+  const sfStatCoins = document.getElementById("sfStatCoins");
+  const sfPending = document.getElementById("sfPending");
+  const sfPendingCount = document.getElementById("sfPendingCount");
+  const sfResults = document.getElementById("sfResults");
+  const sfResultCount = document.getElementById("sfResultCount");
+  const sfEvents = document.getElementById("sfEvents");
   const autoPanel = document.getElementById("autoPanel");
   const autoStatusText = document.getElementById("autoStatusText");
   const autoRunBadge = document.getElementById("autoRunBadge");
@@ -2556,7 +2695,7 @@ select.auto-input{
     if (e.key === "Escape") closeDrawer();
   });
   function setMenuActive(btn){
-    [menuGoody, menuBot, menuHidden, menuAutoCoins].forEach(function(b){
+    [menuGoody, menuBot, menuHidden, menuAutoCoins, menuSf].forEach(function(b){
       if (b) b.classList.toggle("active", b === btn);
     });
   }
@@ -2568,6 +2707,7 @@ select.auto-input{
     botPanel.classList.add("hidden");
     hiddenPanel.classList.add("hidden");
     if (autoPanel) autoPanel.classList.add("hidden");
+    if (sfPanel) sfPanel.classList.add("hidden");
     heroSection.classList.remove("hidden");
     inputPanel.classList.remove("hidden");
     scanPanel.classList.add("hidden");
@@ -2586,6 +2726,7 @@ select.auto-input{
     resultWrap.classList.add("hidden");
     hiddenPanel.classList.add("hidden");
     if (autoPanel) autoPanel.classList.add("hidden");
+    if (sfPanel) sfPanel.classList.add("hidden");
     botPanel.classList.remove("hidden");
     window.scrollTo({top: 0, behavior: "smooth"});
     if (!botBusy) runBotScan(botLoaded);
@@ -2603,6 +2744,7 @@ select.auto-input{
     resultWrap.classList.add("hidden");
     botPanel.classList.add("hidden");
     if (autoPanel) autoPanel.classList.add("hidden");
+    if (sfPanel) sfPanel.classList.add("hidden");
     hiddenPanel.classList.remove("hidden");
     window.scrollTo({top: 0, behavior: "smooth"});
     onHiddenMenuOpen();
@@ -2620,9 +2762,28 @@ select.auto-input{
     resultWrap.classList.add("hidden");
     botPanel.classList.add("hidden");
     hiddenPanel.classList.add("hidden");
+    if (sfPanel) sfPanel.classList.add("hidden");
     if (autoPanel) autoPanel.classList.remove("hidden");
     window.scrollTo({top: 0, behavior: "smooth"});
-    loadAutoStatus(false);
+    onAutoMenuOpen();
+  });
+
+  if (menuSf) menuSf.addEventListener("click", function(){
+    closeDrawer();
+    setMenuActive(menuSf);
+    clearTimeout(botAutoTimer);
+    botAutoTimer = null;
+    heroSection.classList.add("hidden");
+    inputPanel.classList.add("hidden");
+    scanPanel.classList.add("hidden");
+    errorBox.classList.add("hidden");
+    resultWrap.classList.add("hidden");
+    botPanel.classList.add("hidden");
+    hiddenPanel.classList.add("hidden");
+    if (autoPanel) autoPanel.classList.add("hidden");
+    if (sfPanel) sfPanel.classList.remove("hidden");
+    window.scrollTo({top: 0, behavior: "smooth"});
+    onSfMenuOpen();
   });
 
   function fmtNumber(value){
@@ -4047,6 +4208,140 @@ select.auto-input{
     if (hiddenUnlocked && document.visibilityState === "visible") hVerifyStored();
   }, 120000);
 
+  // ---------- ADMIN GATE dùng chung (Tự động tham gia + Bug túi Super Fan) ----------
+  var autoGateUnlocked = false;
+  var sfGateUnlocked = false;
+  var autoGateChecking = false;
+  var sfGateChecking = false;
+
+  function adminToken(){
+    var s = hGetSession();
+    return (s && s.token) || "";
+  }
+  function adminSetMsg(el, msg, ok){
+    if (!el) return;
+    el.textContent = msg || "";
+    el.className = "hidden-gate-msg" + (ok ? " ok" : "");
+  }
+  function adminApplyGate(gate, body, unlocked){
+    if (gate) gate.classList.toggle("hidden", !!unlocked);
+    if (body) body.classList.toggle("hidden", !unlocked);
+  }
+  function adminVerifyStored(){
+    var sess = hGetSession();
+    if (!sess || !sess.token) return Promise.resolve(false);
+    if (sess.exp && Number(sess.exp) * 1000 <= Date.now()) {
+      hSetSession("", 0);
+      return Promise.resolve(false);
+    }
+    return hApiJson("/hidden/verify", {device_id: DEVICE_ID, token: sess.token}).then(function(r){
+      if (r.ok && r.data && r.data.ok) return true;
+      if (r.network || r.status >= 500) return false;
+      hSetSession("", 0);
+      return false;
+    }).catch(function(){ return false; });
+  }
+  function adminBindUnlock(form, input, btn, msgFn, onUnlocked){
+    if (!form) return;
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var key = (input && input.value ? input.value : "").trim();
+      if (!key) {
+        msgFn("Vui lòng nhập key admin.", false);
+        if (input) input.focus();
+        return;
+      }
+      if (btn) btn.disabled = true;
+      msgFn("Đang kiểm tra key admin...", false);
+      hApiJson("/hidden/unlock", {device_id: DEVICE_ID, key: key}).then(function(r){
+        if (r.ok && r.data && r.data.ok && r.data.token) {
+          hSetSession(r.data.token, r.data.expires_at || 0);
+          if (input) input.value = "";
+          onUnlocked(r.data);
+        } else {
+          var msg = (r.data && r.data.message) || (r.network ? "Không kết nối được máy chủ, vui lòng thử lại." : "Key admin không hợp lệ hoặc không có quyền vào mục này.");
+          msgFn(msg, false);
+        }
+      }).catch(function(){
+        msgFn("Không thể xác thực key admin lúc này. Vui lòng thử lại.", false);
+      }).then(function(){
+        if (btn) btn.disabled = false;
+      });
+    });
+  }
+
+  function onAutoMenuOpen(){
+    adminApplyGate(autoGateEl, autoBodyEl, autoGateUnlocked);
+    if (autoGateUnlocked) {
+      loadAutoStatus(false);
+      return;
+    }
+    var sess = hGetSession();
+    if (sess && sess.token) {
+      if (!autoGateChecking) {
+        autoGateChecking = true;
+        adminVerifyStored().then(function(ok){
+          autoGateChecking = false;
+          autoGateUnlocked = ok;
+          adminApplyGate(autoGateEl, autoBodyEl, ok);
+          if (ok) loadAutoStatus(false);
+          else adminSetMsg(autoGateMsg, "Phiên admin đã hết hạn. Vui lòng nhập key admin.", false);
+        });
+      }
+      return;
+    }
+    setTimeout(function(){
+      if (!autoGateUnlocked && autoKeyInput) {
+        try { autoKeyInput.focus(); } catch (e) {}
+      }
+    }, 220);
+  }
+  adminBindUnlock(autoUnlockForm, autoKeyInput, autoUnlockBtn, function(msg, ok){
+    adminSetMsg(autoGateMsg, msg, ok);
+  }, function(){
+    autoGateUnlocked = true;
+    adminApplyGate(autoGateEl, autoBodyEl, true);
+    adminSetMsg(autoGateMsg, "Đã mở khoá Tự động tham gia túi.", true);
+    showToast("Đã mở khoá Tự động tham gia túi.");
+    loadAutoStatus(false);
+  });
+
+  function onSfMenuOpen(){
+    adminApplyGate(sfGateEl, sfBodyEl, sfGateUnlocked);
+    if (sfGateUnlocked) {
+      loadSfStatus(false);
+      return;
+    }
+    var sess = hGetSession();
+    if (sess && sess.token) {
+      if (!sfGateChecking) {
+        sfGateChecking = true;
+        adminVerifyStored().then(function(ok){
+          sfGateChecking = false;
+          sfGateUnlocked = ok;
+          adminApplyGate(sfGateEl, sfBodyEl, ok);
+          if (ok) loadSfStatus(false);
+          else adminSetMsg(sfGateMsg, "Phiên admin đã hết hạn. Vui lòng nhập key admin.", false);
+        });
+      }
+      return;
+    }
+    setTimeout(function(){
+      if (!sfGateUnlocked && sfKeyInput) {
+        try { sfKeyInput.focus(); } catch (e) {}
+      }
+    }, 220);
+  }
+  adminBindUnlock(sfUnlockForm, sfKeyInput, sfUnlockBtn, function(msg, ok){
+    adminSetMsg(sfGateMsg, msg, ok);
+  }, function(){
+    sfGateUnlocked = true;
+    adminApplyGate(sfGateEl, sfBodyEl, true);
+    adminSetMsg(sfGateMsg, "Đã mở khoá Bug túi Super Fan (túi mini).", true);
+    showToast("Đã mở khoá Bug túi Super Fan (túi mini).");
+    loadSfStatus(false);
+  });
+
   // ---------- AUTO JOIN GOODY_BAG (multi-thread, cookie encrypted server-side) ----------
   let autoBusy = false;
   let autoSeq = 0;
@@ -4309,6 +4604,11 @@ select.auto-input{
 
   async function autoRequest(path, options){
     let response;
+    options = options || {};
+    const hdrs = Object.assign({}, options.headers || {});
+    const tok = adminToken();
+    if (tok) hdrs["X-Admin-Token"] = tok;
+    options.headers = hdrs;
     try {
       response = await apiFetch(path, options);
     } catch (err) {
@@ -4329,6 +4629,12 @@ select.auto-input{
     try {
       const r = await autoRequest("/goody/auto/status?device_id=" + encodeURIComponent(DEVICE_ID), {cache: "no-store"});
       if (seq !== autoSeq) return;
+      if (r.data && r.data.admin === false) {
+        autoGateUnlocked = false;
+        adminApplyGate(autoGateEl, autoBodyEl, false);
+        adminSetMsg(autoGateMsg, r.data.message || "Chỉ admin mới được phép vào mục này.", false);
+        return;
+      }
       if (r.data && r.data.activated === false) {
         setAutoActivationError(r.data.message);
         return;
@@ -4376,6 +4682,12 @@ select.auto-input{
         cache: "no-store",
         body: JSON.stringify({device_id: DEVICE_ID, cookies: raw, options: opts})
       });
+      if (r.data && r.data.admin === false) {
+        autoGateUnlocked = false;
+        adminApplyGate(autoGateEl, autoBodyEl, false);
+        adminSetMsg(autoGateMsg, r.data.message || "Chỉ admin mới được phép vào mục này.", false);
+        return;
+      }
       if (r.data && r.data.activated === false) {
         setAutoActivationError(r.data.message);
         showLock(r.data.message || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
@@ -4419,6 +4731,12 @@ select.auto-input{
         cache: "no-store",
         body: JSON.stringify({device_id: DEVICE_ID})
       });
+      if (r.data && r.data.admin === false) {
+        autoGateUnlocked = false;
+        adminApplyGate(autoGateEl, autoBodyEl, false);
+        adminSetMsg(autoGateMsg, r.data.message || "Chỉ admin mới được phép vào mục này.", false);
+        return;
+      }
       if (r.data && r.data.activated === false) {
         setAutoActivationError(r.data.message);
         return;
@@ -4436,6 +4754,303 @@ select.auto-input{
     }
   }
 
+  // ---------- BUG TÚI SUPER FAN (TÚI MINI) ----------
+  let sfBusy = false;
+  let sfSeq = 0;
+  let sfLastData = null;
+
+  function sfAvatarHtml(avatar, name){
+    const nm = String(name || "?").trim() || "?";
+    const initial = nm.charAt(0).toUpperCase() || "?";
+    return avatar
+      ? '<img src="' + esc(avatar) + '" alt="' + esc(nm) + '" loading="lazy" referrerpolicy="no-referrer">'
+      : esc(initial);
+  }
+  function sfAccRow(accountLabel, profile){
+    const label = String(accountLabel || "").replace(/^@/, "");
+    const p = profile || {};
+    const uname = String(p.username || label || "").replace(/^@/, "");
+    const nm = String(p.nickname || p.name || uname || "Tài khoản");
+    return '<div class="auto-item-acc">' +
+      '<span class="auto-item-avatar">' + sfAvatarHtml(String(p.avatar || ""), nm) + '</span>' +
+      '<span class="auto-item-acc-info">' +
+        '<b class="auto-item-acc-name" title="' + esc(nm) + '">' + esc(nm) + '</b>' +
+        '<span class="auto-item-acc-user">@' + esc(uname || "account") + '</span>' +
+      '</span>' +
+    '</div>';
+  }
+  function sfHostRow(p){
+    const u = String(p.anchor_username || p.handle || "").replace(/^@/, "").trim();
+    let n = String(p.anchor_name || "").trim();
+    if (!n && !u) return "";
+    if (!n) n = u || "LIVE";
+    return '<div class="auto-item-host">' +
+      '<span class="auto-item-avatar host">' + sfAvatarHtml(String(p.anchor_avatar || ""), n) + '</span>' +
+      '<span class="auto-item-acc-info">' +
+        '<b class="auto-item-acc-name" title="' + esc(n) + '">' + esc(n) + '<em class="auto-item-live-tag">LIVE</em></b>' +
+        '<span class="auto-item-acc-user">@' + esc(u || "live") + '</span>' +
+      '</span>' +
+    '</div>';
+  }
+  function sfSetGateMsg(msg, ok){
+    adminSetMsg(sfGateMsg, msg, ok);
+  }
+  function renderSf(data){
+    if (!data || !sfPanel) return;
+    sfLastData = data;
+    const running = !!data.running;
+    if (sfStatusText) sfStatusText.textContent = data.message || (running ? "Đang chạy..." : "Chưa bắt đầu.");
+    if (sfRunBadge) {
+      sfRunBadge.textContent = running ? "ĐANG CHẠY" : "ĐANG TẮT";
+      sfRunBadge.classList.toggle("on", running);
+    }
+    const accounts = Array.isArray(data.accounts) ? data.accounts : [];
+    const acc = accounts[0] || {};
+    const p = acc.profile || data.profile || {};
+    if (sfAccount) {
+      if (p && (p.username || p.nickname || p.avatar || p.user_id)) {
+        const uname = String(p.username || acc.username || "").replace(/^@/, "");
+        const nm = String(p.nickname || p.name || uname || "Tài khoản");
+        const avatar = String(p.avatar || "");
+        const levelIcon = String(p.level_icon || "");
+        const coins = (p.coins === null || p.coins === undefined || p.coins === "") ? 0 : Number(p.coins);
+        const level = (p.level === null || p.level === undefined || p.level === "") ? 0 : Number(p.level);
+        const coinsText = isFinite(coins) ? Math.round(coins).toLocaleString("vi-VN") : "—";
+        let levelText = String(p.level_text || "").trim();
+        if (!levelText) levelText = level > 0 ? ("Cấp " + level) : "Chưa có cấp";
+        const avatarHtml = avatar
+          ? '<img src="' + esc(avatar) + '" alt="' + esc(nm) + '" loading="lazy" referrerpolicy="no-referrer">'
+          : esc((nm || "?").trim().charAt(0).toUpperCase() || "?");
+        const badgeIconHtml = levelIcon
+          ? '<img src="' + esc(levelIcon) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+          : '<span class="auto-acc-badge-fallback">★</span>';
+        const statIconHtml = levelIcon
+          ? '<img src="' + esc(levelIcon) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+          : '<span>★</span>';
+        sfAccount.classList.add("multi");
+        sfAccount.innerHTML = '<div class="auto-acc-grid"><div class="auto-acc-card">' +
+          '<div class="auto-acc-top">' +
+            '<div class="auto-acc-avatar"><div class="auto-acc-avatar-in">' + avatarHtml + '</div></div>' +
+            '<div class="auto-acc-id">' +
+              '<div class="auto-acc-name-row">' +
+                '<span class="auto-acc-name" title="Tên">' + esc(nm) + '</span>' +
+                '<span class="auto-acc-level-badge" title="Acc LEVEL">' + badgeIconHtml + '<span>' + esc(levelText) + '</span></span>' +
+              '</div>' +
+              '<div class="auto-acc-username" title="Username">@' + esc(uname) + '</div>' +
+              '<div class="auto-acc-tag">TikTok LIVE • Super Fan Bug</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="auto-acc-stats">' +
+            '<div class="auto-acc-stat auto-acc-coin">' +
+              '<span class="auto-acc-stat-ic">₫</span>' +
+              '<div class="auto-acc-stat-body"><span class="auto-acc-stat-label">Số Xu Trong TK</span><b>' + esc(coinsText) + '<em>Xu</em></b></div>' +
+            '</div>' +
+            '<div class="auto-acc-stat auto-acc-level">' +
+              '<span class="auto-acc-stat-ic">' + statIconHtml + '</span>' +
+              '<div class="auto-acc-stat-body"><span class="auto-acc-stat-label">Acc LEVEL</span><b>' + esc(levelText) + '</b></div>' +
+            '</div>' +
+          '</div>' +
+        '</div></div>';
+        sfAccount.classList.remove("hidden");
+      } else {
+        sfAccount.classList.remove("multi");
+        sfAccount.classList.add("hidden");
+      }
+    }
+    const st = data.stats || {};
+    if (sfStatAttempted) sfStatAttempted.textContent = Number(st.attempted || 0);
+    if (sfStatJoined) sfStatJoined.textContent = Number(st.joined || 0);
+    if (sfStatPending) sfStatPending.textContent = Number(st.pending || 0);
+    if (sfStatWon) sfStatWon.textContent = Number(st.won || 0);
+    if (sfStatLost) sfStatLost.textContent = Number(st.lost || 0);
+    if (sfStatUnknown) sfStatUnknown.textContent = Number(st.unknown || 0);
+    if (sfStatSkipped) sfStatSkipped.textContent = Number(st.skipped || 0);
+    if (sfStatCoins) sfStatCoins.textContent = Number(st.coins_won || 0).toLocaleString("vi-VN");
+
+    const pending = Array.isArray(data.pending) ? data.pending : [];
+    if (sfPendingCount) sfPendingCount.textContent = String(pending.length);
+    if (sfPending) {
+      if (!pending.length) {
+        sfPending.innerHTML = '<div class="auto-empty">Chưa có túi nào đang chờ mở.</div>';
+      } else {
+        sfPending.innerHTML = pending.map(function(it){
+          const parts = [];
+          if (it.method_label) parts.push(it.method_label);
+          parts.push("còn " + autoRemainText(it.remaining_seconds));
+          if (it.tries) parts.push("kiểm tra " + Number(it.tries) + " lần");
+          const emoteSrc = it.join_debug && it.join_debug.emote_source ? ("nhãn dán: " + it.join_debug.emote_source) : "";
+          if (emoteSrc) parts.push(emoteSrc);
+          return '<div class="auto-item">' +
+            sfAccRow(it.account, p) +
+            '<div class="auto-item-msg"><img class="auto-item-ic" src="goody-bag.jpg" alt="">' + esc(String(it.coins || 0)) + ' Xu</div>' +
+            sfHostRow(it) +
+            '<div class="auto-item-meta">' + esc(parts.join(" • ")) + '</div>' +
+            '</div>';
+        }).join("");
+      }
+    }
+
+    const results = Array.isArray(data.results) ? data.results.slice().reverse() : [];
+    if (sfResultCount) sfResultCount.textContent = String(results.length);
+    if (sfResults) {
+      if (!results.length) {
+        sfResults.innerHTML = '<div class="auto-empty">Chưa có kết quả. Kết quả sẽ hiện sau khi túi mở.</div>';
+      } else {
+        sfResults.innerHTML = results.map(function(r){
+          const won = !!r.won;
+          const msg = r.message || (won ? ("Nhận đc " + Number(r.coins || 0) + " Xu") : "Nịt r");
+          const meta = [];
+          if (r.method_label) meta.push(r.method_label);
+          if (r.bag_coins) meta.push("Túi " + r.bag_coins + " Xu");
+          const tm = autoTimeText(r.t);
+          if (tm) meta.push(tm);
+          return '<div class="auto-item ' + (won ? "win" : "lose") + '">' +
+            sfAccRow(r.account, p) +
+            '<div class="auto-item-msg">' + (won ? "🏆 " : "💀 ") + esc(String(msg)) + '</div>' +
+            sfHostRow(r) +
+            '<div class="auto-item-meta">' + esc(meta.join(" • ")) + '</div>' +
+            '</div>';
+        }).join("");
+      }
+    }
+
+    const events = Array.isArray(data.events) ? data.events.slice().reverse().slice(0, 60) : [];
+    if (sfEvents) {
+      if (!events.length) {
+        sfEvents.innerHTML = '<div class="auto-empty">Chưa có hoạt động.</div>';
+      } else {
+        sfEvents.innerHTML = events.map(function(e){
+          const kind = String(e.kind || "info").replace(/[^a-z]/g, "");
+          const tm = autoTimeText(e.t);
+          return '<div class="auto-event kind-' + kind + '">' +
+            '<span class="auto-event-dot"></span>' +
+            '<span class="auto-event-text">' + esc(String(e.message || "")) + '</span>' +
+            '<span class="auto-event-time">' + esc(tm) + '</span>' +
+            '</div>';
+        }).join("");
+      }
+    }
+    if (sfStartBtn) sfStartBtn.disabled = sfBusy || running;
+    if (sfStopBtn) sfStopBtn.disabled = sfBusy || !running;
+    if (sfRefreshBtn) sfRefreshBtn.disabled = sfBusy;
+  }
+
+  async function loadSfStatus(silent){
+    if (!sfPanel || sfPanel.classList.contains("hidden")) return;
+    if (!isActivated || sfBusy || !sfGateUnlocked) return;
+    if (document.hidden) return;
+    const seq = ++sfSeq;
+    try {
+      const r = await autoRequest("/goody/sf/status?device_id=" + encodeURIComponent(DEVICE_ID), {cache: "no-store"});
+      if (seq !== sfSeq) return;
+      if (r.data && r.data.admin === false) {
+        sfGateUnlocked = false;
+        adminApplyGate(sfGateEl, sfBodyEl, false);
+        sfSetGateMsg(r.data.message || "Chỉ admin mới được phép vào mục này.", false);
+        return;
+      }
+      if (r.data && r.data.activated === false) {
+        if (sfStatusText) sfStatusText.textContent = r.data.message || "Thiết bị chưa được kích hoạt.";
+        return;
+      }
+      if (r.data && r.data.ok) renderSf(r.data);
+    } catch (e) {
+      // Lỗi mạng tạm thời: poll sau tự thử lại.
+    }
+  }
+
+  async function startSfBug(){
+    if (sfBusy || !sfPanel) return;
+    const cookie = (sfCookieInput && sfCookieInput.value ? sfCookieInput.value : "").trim();
+    const link = (sfLinkInput && sfLinkInput.value ? sfLinkInput.value : "").trim();
+    if (!cookie) {
+      showToast("Vui lòng nhập cookie TikTok.");
+      if (sfCookieInput) sfCookieInput.focus();
+      return;
+    }
+    if (!link) {
+      showToast("Vui lòng nhập link LIVE mục tiêu.");
+      if (sfLinkInput) sfLinkInput.focus();
+      return;
+    }
+    sfBusy = true;
+    if (sfStartBtn) sfStartBtn.disabled = true;
+    if (sfStopBtn) sfStopBtn.disabled = true;
+    if (sfStatusText) sfStatusText.textContent = "Đang kiểm tra cookie và link LIVE mục tiêu...";
+    try {
+      const r = await autoRequest("/goody/sf/start", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        cache: "no-store",
+        body: JSON.stringify({device_id: DEVICE_ID, cookie: cookie, link: link})
+      });
+      if (r.data && r.data.admin === false) {
+        sfGateUnlocked = false;
+        adminApplyGate(sfGateEl, sfBodyEl, false);
+        sfSetGateMsg(r.data.message || "Chỉ admin mới được phép vào mục này.", false);
+        return;
+      }
+      if (r.data && r.data.activated === false) {
+        if (sfStatusText) sfStatusText.textContent = r.data.message || "Thiết bị chưa được kích hoạt.";
+        showLock(r.data.message || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
+        return;
+      }
+      if (!r.data || !r.data.ok) {
+        const msg = (r.data && r.data.message) || "Không thể bắt đầu bug túi Super Fan.";
+        if (sfStatusText) sfStatusText.textContent = msg;
+        showToast(msg);
+        return;
+      }
+      if (sfCookieInput) sfCookieInput.value = "";
+      renderSf(r.data);
+      showToast("Đã bật Bug túi Super Fan (túi mini).");
+    } catch (e) {
+      const msg = "Không kết nối được máy chủ, vui lòng thử lại.";
+      if (sfStatusText) sfStatusText.textContent = msg;
+      showToast(msg);
+    } finally {
+      sfBusy = false;
+      const stillRunning = !!(sfLastData && sfLastData.running);
+      if (sfStartBtn) sfStartBtn.disabled = stillRunning;
+      if (sfStopBtn) sfStopBtn.disabled = !stillRunning;
+    }
+  }
+
+  async function stopSfBug(){
+    if (sfBusy || !sfPanel) return;
+    sfBusy = true;
+    if (sfStartBtn) sfStartBtn.disabled = true;
+    if (sfStopBtn) sfStopBtn.disabled = true;
+    try {
+      const r = await autoRequest("/goody/sf/stop", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        cache: "no-store",
+        body: JSON.stringify({device_id: DEVICE_ID})
+      });
+      if (r.data && r.data.admin === false) {
+        sfGateUnlocked = false;
+        adminApplyGate(sfGateEl, sfBodyEl, false);
+        sfSetGateMsg(r.data.message || "Chỉ admin mới được phép vào mục này.", false);
+        return;
+      }
+      if (r.data && r.data.activated === false) {
+        if (sfStatusText) sfStatusText.textContent = r.data.message || "Thiết bị chưa được kích hoạt.";
+        return;
+      }
+      if (r.data) {
+        renderSf(r.data);
+        showToast("Đã dừng Bug túi Super Fan.");
+      }
+    } catch (e) {
+      showToast("Không kết nối được máy chủ, vui lòng thử lại.");
+    } finally {
+      sfBusy = false;
+      if (sfStartBtn) sfStartBtn.disabled = !!(sfLastData && sfLastData.running);
+      if (sfStopBtn) sfStopBtn.disabled = !(sfLastData && sfLastData.running);
+    }
+  }
+
   autoOptionsInputs.forEach(function(el){
     if (!el) return;
     el.addEventListener("input", function(){ autoOptionsTouched = true; });
@@ -4444,7 +5059,13 @@ select.auto-input{
   if (autoStartBtn) autoStartBtn.addEventListener("click", startAutoJoin);
   if (autoStopBtn) autoStopBtn.addEventListener("click", stopAutoJoin);
   if (autoRefreshBtn) autoRefreshBtn.addEventListener("click", function(){ loadAutoStatus(false); });
-  setInterval(function(){ loadAutoStatus(true); }, 1500);
+  if (sfStartBtn) sfStartBtn.addEventListener("click", startSfBug);
+  if (sfStopBtn) sfStopBtn.addEventListener("click", stopSfBug);
+  if (sfRefreshBtn) sfRefreshBtn.addEventListener("click", function(){ loadSfStatus(false); });
+  setInterval(function(){
+    loadAutoStatus(true);
+    loadSfStatus(true);
+  }, 1500);
 })();
 </script>
 </body>
