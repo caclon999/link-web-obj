@@ -1392,6 +1392,93 @@ footer b{color:#c4d3e6;font-weight:700}
   .hidden-table{font-size:9.5px}
   .hidden-table td,.hidden-table th{padding:6px 6px}
 }
+
+/* ---------- AUTO JOIN GOODY_BAG ---------- */
+.auto-panel{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(0,217,255,.18);
+  background:
+    radial-gradient(100% 80% at 100% 0%,rgba(124,92,255,.13),transparent 55%),
+    radial-gradient(90% 70% at 0% 100%,rgba(0,217,255,.10),transparent 55%),
+    linear-gradient(155deg,rgba(15,26,46,.96),rgba(8,13,25,.97));
+  box-shadow:0 18px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.auto-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.auto-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#7eeaff;text-transform:uppercase;margin-bottom:5px}
+.auto-title{margin:0;font-size:clamp(19px,4vw,26px);font-weight:900;letter-spacing:.2px;color:#f2fdff;text-shadow:0 0 22px rgba(0,217,255,.22)}
+.auto-sub{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:#a8b8cf;font-weight:600}
+.auto-badge{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  font-size:9.5px;font-weight:900;letter-spacing:.8px;white-space:nowrap;
+  border:1px solid rgba(120,140,170,.26);background:rgba(120,140,170,.10);color:#b9c6d8;
+}
+.auto-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.auto-badge.on{border-color:rgba(0,255,170,.36);background:rgba(0,255,170,.10);color:#7dffce}
+.auto-badge.on::before{animation:autoPulse 1.2s ease-in-out infinite}
+@keyframes autoPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+.auto-cookie-box{
+  border:1px solid rgba(0,217,255,.16);border-radius:16px;padding:12px;
+  background:rgba(7,13,26,.62);
+}
+.auto-label{display:block;font-size:9.5px;font-weight:900;letter-spacing:1px;color:#7eeaff;text-transform:uppercase;margin-bottom:8px}
+.auto-cookie-input{
+  width:100%;box-sizing:border-box;min-height:72px;resize:vertical;border-radius:12px;
+  border:1px solid rgba(124,144,170,.24);background:rgba(8,14,27,.9);color:#eafaff;
+  padding:10px 12px;font-size:12px;line-height:1.5;outline:none;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.auto-cookie-input:focus{border-color:rgba(0,217,255,.55);box-shadow:0 0 0 3px rgba(0,217,255,.08)}
+.auto-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.auto-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 16px;
+  border-radius:11px;border:1px solid rgba(0,217,255,.32);cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:900;letter-spacing:.5px;color:#c8f8ff;
+  background:rgba(0,217,255,.10);transition:transform .12s,filter .15s,background .15s;
+}
+.auto-btn.primary{border:0;color:#06131f;background:linear-gradient(110deg,#8ceeff,#00d9ff 45%,#7c5cff);box-shadow:0 8px 20px rgba(0,217,255,.22)}
+.auto-btn.danger{border-color:rgba(255,42,95,.36);background:rgba(255,42,95,.11);color:#ffb3c8}
+.auto-btn.ghost{border-color:rgba(124,144,170,.28);background:rgba(124,144,170,.08);color:#c6d6e8}
+.auto-btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+.auto-btn:active:not(:disabled){transform:scale(.97)}
+.auto-btn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.6)}
+.auto-hint{margin-top:9px;font-size:10px;line-height:1.55;color:#8799b3}
+.auto-account{margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,255,170,.2);background:rgba(0,255,170,.06);font-size:10.5px;font-weight:800;color:#9dffdc}
+.auto-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+.auto-stat{
+  border:1px solid rgba(0,217,255,.11);border-radius:12px;padding:9px 6px 8px;text-align:center;
+  background:rgba(9,16,30,.66);
+}
+.auto-stat b{display:block;font-size:17px;font-weight:900;color:#dffbff;font-variant-numeric:tabular-nums;line-height:1.1}
+.auto-stat span{display:block;margin-top:3px;font-size:7.5px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#8496af}
+.auto-stat.win b{color:#7dffce}.auto-stat.lose b{color:#ff8fa9}
+.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.auto-block{border:1px solid rgba(124,144,170,.14);border-radius:15px;padding:11px;background:rgba(9,15,28,.58)}
+.auto-block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:9.5px;font-weight:900;letter-spacing:.9px;color:#9fefff;text-transform:uppercase}
+.auto-count{padding:2px 8px;border-radius:999px;border:1px solid rgba(0,217,255,.22);background:rgba(0,217,255,.08);color:#bdf7ff;font-size:9px;font-variant-numeric:tabular-nums}
+.auto-list{display:grid;gap:7px;max-height:290px;overflow:auto;overscroll-behavior:contain;padding-right:2px}
+.auto-list::-webkit-scrollbar,.auto-events::-webkit-scrollbar{width:4px}
+.auto-list::-webkit-scrollbar-thumb,.auto-events::-webkit-scrollbar-thumb{background:rgba(0,217,255,.28);border-radius:99px}
+.auto-item{border:1px solid rgba(255,255,255,.055);border-left:3px solid #00d9ff;border-radius:10px;padding:8px 9px;background:rgba(10,17,32,.72)}
+.auto-item.win{border-left-color:#22f5b0;background:linear-gradient(120deg,rgba(0,255,170,.09),rgba(10,17,32,.72))}
+.auto-item.lose{border-left-color:#ff3b6b;background:linear-gradient(120deg,rgba(255,42,95,.08),rgba(10,17,32,.72))}
+.auto-item-msg{font-size:12.5px;font-weight:900;color:#f0fdff;line-height:1.35;word-break:break-word}
+.auto-item.win .auto-item-msg{color:#8dffd6}.auto-item.lose .auto-item-msg{color:#ff9db5}
+.auto-item-meta{margin-top:3px;font-size:9px;color:#8fa2bb;font-weight:700;line-height:1.4;word-break:break-word}
+.auto-empty{padding:16px 8px;text-align:center;font-size:10.5px;line-height:1.55;color:#8394ad;border:1px dashed rgba(124,144,170,.2);border-radius:10px}
+.auto-events{display:grid;gap:5px;max-height:210px;overflow:auto;overscroll-behavior:contain}
+.auto-event{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;background:rgba(8,14,26,.62);border:1px solid rgba(255,255,255,.035)}
+.auto-event-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;margin-top:4px;background:#00d9ff;box-shadow:0 0 8px rgba(0,217,255,.6)}
+.auto-event.kind-join .auto-event-dot,.auto-event.kind-result .auto-event-dot{background:#22f5b0;box-shadow:0 0 8px rgba(34,245,176,.6)}
+.auto-event.kind-skip .auto-event-dot{background:#94a3b8;box-shadow:none}
+.auto-event.kind-error .auto-event-dot{background:#ff3b6b;box-shadow:0 0 8px rgba(255,59,107,.6)}
+.auto-event-text{font-size:10px;line-height:1.45;color:#c3d4e8;font-weight:600;word-break:break-word}
+.auto-event-time{flex:0 0 auto;font-size:8.5px;color:#71849e;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+  .auto-grid{grid-template-columns:1fr}
+  .auto-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .auto-actions .auto-btn{flex:1 1 auto}
+}
+
 </style>
 </head>
 <body>
@@ -1455,12 +1542,12 @@ footer b{color:#c4d3e6;font-weight:700}
       <span class="drawer-section-line" aria-hidden="true"></span>
     </div>
     <div class="drawer-section">
-      <button id="menuAutoCoins" class="menu-item soon" type="button" disabled aria-disabled="true" style="--i:3">
+      <button id="menuAutoCoins" class="menu-item" type="button" style="--i:3">
         <span class="ic">🪙</span>
         <span class="menu-body">
-          <span class="menu-label">0.1: Tự động kiếm xu, tự động tham gia túi xu</span>
-          <span class="soon-tag">COMING SOON ...</span>
+          <span class="menu-label">TỰ ĐỘNG THAM GIA TÚI GOODY_BAG</span>
         </span>
+        <span class="menu-chevron" aria-hidden="true">›</span>
       </button>
       <button id="menuCoinRace" class="menu-item soon" type="button" disabled aria-disabled="true" style="--i:4">
         <span class="ic">🏆</span>
@@ -1609,6 +1696,51 @@ footer b{color:#c4d3e6;font-weight:700}
     <div id="botRooms" class="bot-rooms"></div>
   </section>
 
+
+
+  <section id="autoPanel" class="panel auto-panel hidden">
+    <div class="auto-head">
+      <div>
+        <div class="auto-eyebrow">// AUTO GOODY_BAG • MULTI-THREAD</div>
+        <h2 class="auto-title">Tự động tham gia túi quà</h2>
+        <p class="auto-sub" id="autoStatusText">Chưa bắt đầu.</p>
+      </div>
+      <div id="autoRunBadge" class="auto-badge">ĐANG TẮT</div>
+    </div>
+    <div class="auto-cookie-box">
+      <label class="auto-label" for="autoCookieInput">COOKIE TIKTOK • mã hoá AES-GCM trong bộ nhớ, không trả ra client</label>
+      <textarea id="autoCookieInput" class="auto-cookie-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán cookie TikTok vào đây..."></textarea>
+      <div class="auto-actions">
+        <button id="autoStartBtn" class="auto-btn primary" type="button">▶ BẮT ĐẦU</button>
+        <button id="autoStopBtn" class="auto-btn danger" type="button">■ DỪNG</button>
+        <button id="autoRefreshBtn" class="auto-btn ghost" type="button">↻ LÀM MỚI</button>
+      </div>
+      <div class="auto-hint">Tự động quét LIVE có túi, tham gia túi tham gia / bình luận / chia sẻ; túi fan club level 1 chỉ tham gia khi tài khoản đạt, level 3/5/10 được bỏ qua. Chờ túi mở rồi đối chiếu winner_list để hiện kết quả.</div>
+    </div>
+    <div id="autoAccount" class="auto-account hidden"></div>
+    <div class="auto-stats">
+      <div class="auto-stat"><b id="autoStatAttempted">0</b><span>Đã thử</span></div>
+      <div class="auto-stat"><b id="autoStatJoined">0</b><span>Đã tham gia</span></div>
+      <div class="auto-stat"><b id="autoStatPending">0</b><span>Chờ mở</span></div>
+      <div class="auto-stat win"><b id="autoStatWon">0</b><span>Thắng</span></div>
+      <div class="auto-stat lose"><b id="autoStatLost">0</b><span>Nịt</span></div>
+      <div class="auto-stat"><b id="autoStatSkipped">0</b><span>Bỏ qua</span></div>
+    </div>
+    <div class="auto-grid">
+      <div class="auto-block">
+        <div class="auto-block-head"><span>🎁 TÚI ĐANG CHỜ MỞ</span><span id="autoPendingCount" class="auto-count">0</span></div>
+        <div id="autoPending" class="auto-list"><div class="auto-empty">Chưa có túi nào đang chờ mở.</div></div>
+      </div>
+      <div class="auto-block">
+        <div class="auto-block-head"><span>🏆 KẾT QUẢ</span><span id="autoResultCount" class="auto-count">0</span></div>
+        <div id="autoResults" class="auto-list"><div class="auto-empty">Chưa có kết quả. Kết quả sẽ hiện sau khi túi mở.</div></div>
+      </div>
+    </div>
+    <div class="auto-block">
+      <div class="auto-block-head"><span>📡 NHẬT KÝ HOẠT ĐỘNG</span></div>
+      <div id="autoEvents" class="auto-events"><div class="auto-empty">Chưa có hoạt động.</div></div>
+    </div>
+  </section>
   <section id="hiddenPanel" class="panel hidden-panel hidden">
     <div class="hidden-head">
       <div class="hidden-eyebrow">// GHOST TEXT ENGINE • CLIENT-SIDE ONLY</div>
@@ -2507,6 +2639,27 @@ footer b{color:#c4d3e6;font-weight:700}
   const menuGoody = document.getElementById("menuGoody");
   const menuBot = document.getElementById("menuBot");
   const menuHidden = document.getElementById("menuHidden");
+  const menuAutoCoins = document.getElementById("menuAutoCoins");
+  const autoPanel = document.getElementById("autoPanel");
+  const autoStatusText = document.getElementById("autoStatusText");
+  const autoRunBadge = document.getElementById("autoRunBadge");
+  const autoCookieInput = document.getElementById("autoCookieInput");
+  const autoStartBtn = document.getElementById("autoStartBtn");
+  const autoStopBtn = document.getElementById("autoStopBtn");
+  const autoRefreshBtn = document.getElementById("autoRefreshBtn");
+  const autoAccount = document.getElementById("autoAccount");
+  const autoStatAttempted = document.getElementById("autoStatAttempted");
+  const autoStatJoined = document.getElementById("autoStatJoined");
+  const autoStatPending = document.getElementById("autoStatPending");
+  const autoStatWon = document.getElementById("autoStatWon");
+  const autoStatLost = document.getElementById("autoStatLost");
+  const autoStatSkipped = document.getElementById("autoStatSkipped");
+  const autoPending = document.getElementById("autoPending");
+  const autoPendingCount = document.getElementById("autoPendingCount");
+  const autoResults = document.getElementById("autoResults");
+  const autoResultCount = document.getElementById("autoResultCount");
+  const autoEvents = document.getElementById("autoEvents");
+
   const hiddenPanel = document.getElementById("hiddenPanel");
   const lockOverlay = document.getElementById("lockOverlay");
   const lockTitle = document.getElementById("lockTitle");
@@ -2867,7 +3020,7 @@ footer b{color:#c4d3e6;font-weight:700}
     if (e.key === "Escape") closeDrawer();
   });
   function setMenuActive(btn){
-    [menuGoody, menuBot, menuHidden].forEach(function(b){
+    [menuGoody, menuBot, menuHidden, menuAutoCoins].forEach(function(b){
       if (b) b.classList.toggle("active", b === btn);
     });
   }
@@ -2878,6 +3031,7 @@ footer b{color:#c4d3e6;font-weight:700}
     botAutoTimer = null;
     botPanel.classList.add("hidden");
     hiddenPanel.classList.add("hidden");
+    if (autoPanel) autoPanel.classList.add("hidden");
     heroSection.classList.remove("hidden");
     inputPanel.classList.remove("hidden");
     scanPanel.classList.add("hidden");
@@ -2895,6 +3049,7 @@ footer b{color:#c4d3e6;font-weight:700}
     errorBox.classList.add("hidden");
     resultWrap.classList.add("hidden");
     hiddenPanel.classList.add("hidden");
+    if (autoPanel) autoPanel.classList.add("hidden");
     botPanel.classList.remove("hidden");
     window.scrollTo({top: 0, behavior: "smooth"});
     if (!botBusy) runBotScan(botLoaded);
@@ -2911,9 +3066,27 @@ footer b{color:#c4d3e6;font-weight:700}
     errorBox.classList.add("hidden");
     resultWrap.classList.add("hidden");
     botPanel.classList.add("hidden");
+    if (autoPanel) autoPanel.classList.add("hidden");
     hiddenPanel.classList.remove("hidden");
     window.scrollTo({top: 0, behavior: "smooth"});
     onHiddenMenuOpen();
+  });
+
+  if (menuAutoCoins) menuAutoCoins.addEventListener("click", function(){
+    closeDrawer();
+    setMenuActive(menuAutoCoins);
+    clearTimeout(botAutoTimer);
+    botAutoTimer = null;
+    heroSection.classList.add("hidden");
+    inputPanel.classList.add("hidden");
+    scanPanel.classList.add("hidden");
+    errorBox.classList.add("hidden");
+    resultWrap.classList.add("hidden");
+    botPanel.classList.add("hidden");
+    hiddenPanel.classList.add("hidden");
+    if (autoPanel) autoPanel.classList.remove("hidden");
+    window.scrollTo({top: 0, behavior: "smooth"});
+    loadAutoStatus(false);
   });
 
   function fmtNumber(value){
@@ -4337,6 +4510,242 @@ footer b{color:#c4d3e6;font-weight:700}
   setInterval(function(){
     if (hiddenUnlocked && document.visibilityState === "visible") hVerifyStored();
   }, 120000);
+
+  // ---------- AUTO JOIN GOODY_BAG (multi-thread, cookie encrypted server-side) ----------
+  let autoBusy = false;
+  let autoSeq = 0;
+  let autoLastData = null;
+
+  function autoTimeText(ts){
+    try {
+      const d = new Date(Number(ts) * 1000);
+      if (isNaN(d.getTime())) return "";
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const ss = String(d.getSeconds()).padStart(2, "0");
+      return hh + ":" + mm + ":" + ss;
+    } catch (e) { return ""; }
+  }
+
+  function autoRemainText(sec){
+    const n = Number(sec);
+    if (!isFinite(n) || n <= 0) return "0s";
+    if (n >= 60) {
+      const m = Math.floor(n / 60);
+      const s = Math.round(n % 60);
+      return m + "p" + String(s).padStart(2, "0") + "s";
+    }
+    return Math.round(n) + "s";
+  }
+
+  function renderAuto(data){
+    if (!data || !autoPanel) return;
+    autoLastData = data;
+    const running = !!data.running;
+    if (autoStatusText) autoStatusText.textContent = data.message || (running ? "Đang chạy..." : "Chưa bắt đầu.");
+    if (autoRunBadge) {
+      autoRunBadge.textContent = running ? "ĐANG CHẠY" : "ĐANG TẮT";
+      autoRunBadge.classList.toggle("on", running);
+    }
+    if (autoAccount) {
+      const label = data.account_label || "";
+      const src = data.cookie_source ? (" • Nguồn: " + data.cookie_source) : "";
+      if (label) {
+        autoAccount.textContent = "Tài khoản: " + label + src + (data.uptime_seconds ? (" • " + Math.round(data.uptime_seconds) + "s") : "");
+        autoAccount.classList.remove("hidden");
+      } else {
+        autoAccount.classList.add("hidden");
+      }
+    }
+    const st = data.stats || {};
+    if (autoStatAttempted) autoStatAttempted.textContent = Number(st.attempted || 0);
+    if (autoStatJoined) autoStatJoined.textContent = Number(st.joined || 0);
+    if (autoStatPending) autoStatPending.textContent = Number(st.pending || 0);
+    if (autoStatWon) autoStatWon.textContent = Number(st.won || 0);
+    if (autoStatLost) autoStatLost.textContent = Number(st.lost || 0);
+    if (autoStatSkipped) autoStatSkipped.textContent = Number(st.skipped || 0);
+
+    const pending = Array.isArray(data.pending) ? data.pending : [];
+    if (autoPendingCount) autoPendingCount.textContent = String(pending.length);
+    if (autoPending) {
+      if (!pending.length) {
+        autoPending.innerHTML = '<div class="auto-empty">Chưa có túi nào đang chờ mở.</div>';
+      } else {
+        autoPending.innerHTML = pending.map(function(p){
+          const parts = [];
+          if (p.method_label) parts.push(p.method_label);
+          parts.push("còn " + autoRemainText(p.remaining_seconds));
+          if (p.tries) parts.push("kiểm tra " + Number(p.tries) + " lần");
+          const handle = p.handle ? ("@" + p.handle) : "LIVE";
+          return '<div class="auto-item">' +
+            '<div class="auto-item-msg">🎁 ' + esc(String(p.coins || 0)) + ' Xu</div>' +
+            '<div class="auto-item-meta">' + esc(handle) + ' • ' + esc(parts.join(" • ")) + '</div>' +
+            '</div>';
+        }).join("");
+      }
+    }
+
+    const results = Array.isArray(data.results) ? data.results.slice().reverse() : [];
+    if (autoResultCount) autoResultCount.textContent = String(results.length);
+    if (autoResults) {
+      if (!results.length) {
+        autoResults.innerHTML = '<div class="auto-empty">Chưa có kết quả. Kết quả sẽ hiện sau khi túi mở.</div>';
+      } else {
+        autoResults.innerHTML = results.map(function(r){
+          const won = !!r.won;
+          const msg = r.message || (won ? ("Nhận đc " + Number(r.coins || 0) + " Xu") : "Nịt r");
+          const meta = [];
+          if (r.handle) meta.push("@" + r.handle);
+          if (r.method_label) meta.push(r.method_label);
+          if (r.bag_coins) meta.push("Túi " + r.bag_coins + " Xu");
+          const tm = autoTimeText(r.t);
+          if (tm) meta.push(tm);
+          return '<div class="auto-item ' + (won ? "win" : "lose") + '">' +
+            '<div class="auto-item-msg">' + (won ? "🏆 " : "💀 ") + esc(String(msg)) + '</div>' +
+            '<div class="auto-item-meta">' + esc(meta.join(" • ")) + '</div>' +
+            '</div>';
+        }).join("");
+      }
+    }
+
+    const events = Array.isArray(data.events) ? data.events.slice().reverse().slice(0, 60) : [];
+    if (autoEvents) {
+      if (!events.length) {
+        autoEvents.innerHTML = '<div class="auto-empty">Chưa có hoạt động.</div>';
+      } else {
+        autoEvents.innerHTML = events.map(function(e){
+          const kind = String(e.kind || "info").replace(/[^a-z]/g, "");
+          const tm = autoTimeText(e.t);
+          return '<div class="auto-event kind-' + kind + '">' +
+            '<span class="auto-event-dot"></span>' +
+            '<span class="auto-event-text">' + esc(String(e.message || "")) + '</span>' +
+            '<span class="auto-event-time">' + esc(tm) + '</span>' +
+            '</div>';
+        }).join("");
+      }
+    }
+    if (autoStartBtn) autoStartBtn.disabled = autoBusy || running;
+    if (autoStopBtn) autoStopBtn.disabled = autoBusy || !running;
+    if (autoRefreshBtn) autoRefreshBtn.disabled = autoBusy;
+  }
+
+  async function autoRequest(path, options){
+    let response;
+    try {
+      response = await apiFetch(path, options);
+    } catch (err) {
+      setBackendOfflineUI(true);
+      throw err;
+    }
+    if (!response || response.status >= 500 || response.status === 0) setBackendOfflineUI(true);
+    let data = null;
+    try { data = await response.json(); } catch (e) { data = null; }
+    return {response: response, data: data};
+  }
+
+  async function loadAutoStatus(silent){
+    if (!autoPanel || autoPanel.classList.contains("hidden")) return;
+    if (!isActivated || autoBusy) return;
+    if (document.hidden) return;
+    const seq = ++autoSeq;
+    try {
+      const r = await autoRequest("/goody/auto/status?device_id=" + encodeURIComponent(DEVICE_ID), {cache: "no-store"});
+      if (seq !== autoSeq) return;
+      if (r.data && r.data.activated === false) {
+        setAutoActivationError(r.data.message);
+        return;
+      }
+      if (r.data && r.data.ok) {
+        renderAuto(r.data);
+      }
+    } catch (e) {
+      // Lỗi mạng tạm thời: giữ dữ liệu cũ, lần poll sau tự thử lại.
+    }
+  }
+
+  function setAutoActivationError(msg){
+    if (autoStatusText) autoStatusText.textContent = msg || "Thiết bị chưa được kích hoạt.";
+    if (autoRunBadge) { autoRunBadge.textContent = "CHƯA KÍCH HOẠT"; autoRunBadge.classList.remove("on"); }
+  }
+
+  async function startAutoJoin(){
+    if (autoBusy || !autoPanel) return;
+    const raw = (autoCookieInput && autoCookieInput.value ? autoCookieInput.value : "").trim();
+    if (!raw) {
+      if (autoLastData && autoLastData.running) { showToast("Đang chạy rồi."); return; }
+      showToast("Vui lòng nhập cookie TikTok.");
+      if (autoCookieInput) autoCookieInput.focus();
+      return;
+    }
+    autoBusy = true;
+    if (autoStartBtn) autoStartBtn.disabled = true;
+    if (autoStopBtn) autoStopBtn.disabled = true;
+    if (autoStatusText) autoStatusText.textContent = "Đang xác thực cookie và khởi động worker...";
+    try {
+      const r = await autoRequest("/goody/auto/start", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        cache: "no-store",
+        body: JSON.stringify({device_id: DEVICE_ID, cookie: raw})
+      });
+      if (r.data && r.data.activated === false) {
+        setAutoActivationError(r.data.message);
+        showLock(r.data.message || "Thiết bị chưa được kích hoạt. Vui lòng nhập key do admin cấp.");
+        return;
+      }
+      if (!r.data || !r.data.ok) {
+        const msg = (r.data && r.data.message) || "Không thể bắt đầu tự động tham gia.";
+        if (autoStatusText) autoStatusText.textContent = msg;
+        showToast(msg);
+        return;
+      }
+      if (autoCookieInput) autoCookieInput.value = "";
+      renderAuto(r.data);
+      showToast("Đã bật tự động tham gia túi GOODY_BAG.");
+    } catch (e) {
+      const msg = "Không kết nối được máy chủ, vui lòng thử lại.";
+      if (autoStatusText) autoStatusText.textContent = msg;
+      showToast(msg);
+    } finally {
+      autoBusy = false;
+      if (autoStartBtn) autoStartBtn.disabled = !!(autoLastData && autoLastData.running);
+      if (autoStopBtn) autoStopBtn.disabled = !(autoLastData && autoLastData.running);
+    }
+  }
+
+  async function stopAutoJoin(){
+    if (autoBusy || !autoPanel) return;
+    autoBusy = true;
+    if (autoStartBtn) autoStartBtn.disabled = true;
+    if (autoStopBtn) autoStopBtn.disabled = true;
+    try {
+      const r = await autoRequest("/goody/auto/stop", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        cache: "no-store",
+        body: JSON.stringify({device_id: DEVICE_ID})
+      });
+      if (r.data && r.data.activated === false) {
+        setAutoActivationError(r.data.message);
+        return;
+      }
+      if (r.data) {
+        renderAuto(r.data);
+        showToast("Đã dừng tự động tham gia.");
+      }
+    } catch (e) {
+      showToast("Không kết nối được máy chủ, vui lòng thử lại.");
+    } finally {
+      autoBusy = false;
+      if (autoStartBtn) autoStartBtn.disabled = !!(autoLastData && autoLastData.running);
+      if (autoStopBtn) autoStopBtn.disabled = !(autoLastData && autoLastData.running);
+    }
+  }
+
+  if (autoStartBtn) autoStartBtn.addEventListener("click", startAutoJoin);
+  if (autoStopBtn) autoStopBtn.addEventListener("click", stopAutoJoin);
+  if (autoRefreshBtn) autoRefreshBtn.addEventListener("click", function(){ loadAutoStatus(false); });
+  setInterval(function(){ loadAutoStatus(true); }, 1500);
 })();
 </script>
 </body>
