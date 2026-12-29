@@ -1459,6 +1459,23 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
 .auto-input:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:420px){.auto-filter-grid{grid-template-columns:1fr}.auto-field-wide{grid-column:span 1}}
 .auto-account{margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,255,170,.2);background:rgba(0,255,170,.06);font-size:10.5px;font-weight:800;color:#9dffdc}
+.auto-account.multi{padding:0;border:0;background:transparent;font-size:inherit;font-weight:inherit}
+.auto-acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:9px;margin-top:10px}
+.auto-acc-card{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:14px;border:1px solid rgba(0,255,170,.22);background:linear-gradient(135deg,rgba(9,22,34,.92),rgba(11,17,32,.84));box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,217,255,.05);min-width:0}
+.auto-acc-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;overflow:hidden;border:2px solid rgba(0,255,170,.45);box-shadow:0 0 16px rgba(0,255,170,.22);background:linear-gradient(135deg,#00d9ff,#7c5cff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#06131f}
+.auto-acc-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.auto-acc-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.auto-acc-name{font-size:12px;font-weight:900;color:#eafcff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-acc-username{font-size:9.5px;font-weight:800;color:#7fe7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-acc-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.auto-acc-cell{padding:5px 7px;border-radius:9px;border:1px solid rgba(124,144,170,.18);background:rgba(5,11,22,.55);min-width:0}
+.auto-acc-cell span{display:block;font-size:7px;font-weight:900;letter-spacing:.5px;color:#84a2bf;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-acc-cell b{display:block;margin-top:1px;font-size:11px;font-weight:900;color:#9dffdc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auto-acc-cell.coin b{color:#ffe28a}
+.auto-acc-cell.level b{color:#ffa8c0}
+.auto-acc-checking{display:flex;align-items:center;gap:9px;margin-top:10px;padding:12px;border-radius:12px;border:1px dashed rgba(0,217,255,.3);background:rgba(0,217,255,.05);color:#bfefff;font-size:11px;font-weight:800}
+.auto-acc-spin{width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:2px solid rgba(0,217,255,.25);border-top-color:#00d9ff;animation:autoSpin .8s linear infinite}
+@keyframes autoSpin{to{transform:rotate(360deg)}}
 .auto-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
 .auto-stat{
   border:1px solid rgba(0,217,255,.11);border-radius:12px;padding:9px 6px 8px;text-align:center;
@@ -4638,17 +4655,41 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
       const accounts = Array.isArray(data.accounts) ? data.accounts : [];
       const label = data.account_label || "";
       if (accounts.length) {
-        const chips = accounts.map(function(a){
-          return '<span class="auto-account-chip">' + esc(a.account || a.label || "") + '</span>';
-        }).join("");
-        const extra = (data.uptime_seconds ? (" • " + Math.round(data.uptime_seconds) + "s") : "") + (data.cookie_encrypted ? " • cookie đã mã hoá" : "");
-        autoAccount.innerHTML = '<span>Tài khoản (' + accounts.length + '): </span>' + chips + '<span>' + esc(extra) + '</span>';
+        autoAccount.classList.add("multi");
+        autoAccount.innerHTML = '<div class="auto-acc-grid">' + accounts.map(function(a){
+          const p = a.profile || {};
+          let username = String(p.username || a.username || "").replace(/^@/, "");
+          if (!username) username = String(a.account || a.label || "").replace(/^@/, "");
+          const name = String(p.nickname || p.name || username || "Tài khoản");
+          const avatar = String(p.avatar || "");
+          const initial = (name || username || "?").trim().charAt(0).toUpperCase() || "?";
+          const coins = (p.coins === null || p.coins === undefined || p.coins === "") ? 0 : Number(p.coins);
+          const level = (p.level === null || p.level === undefined || p.level === "") ? 0 : Number(p.level);
+          const coinsText = isFinite(coins) ? (coins.toLocaleString("vi-VN") + " Xu") : "—";
+          const levelText = isFinite(level) ? ("Lv." + level) : "—";
+          const avatarHtml = avatar
+            ? '<img src="' + esc(avatar) + '" alt="' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer">'
+            : esc(initial);
+          return '<div class="auto-acc-card">' +
+            '<div class="auto-acc-avatar">' + avatarHtml + '</div>' +
+            '<div class="auto-acc-body">' +
+              '<div class="auto-acc-name" title="Tên">' + esc(name) + '</div>' +
+              '<div class="auto-acc-username" title="Username">@' + esc(username) + '</div>' +
+              '<div class="auto-acc-meta">' +
+                '<div class="auto-acc-cell coin"><span>Số Xu Trong TK</span><b>' + esc(coinsText) + '</b></div>' +
+                '<div class="auto-acc-cell level"><span>Acc LEVEL</span><b>' + esc(levelText) + '</b></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("") + '</div>';
         autoAccount.classList.remove("hidden");
       } else if (label) {
+        autoAccount.classList.remove("multi");
         const src = data.cookie_source ? (" • Nguồn: " + data.cookie_source) : "";
         autoAccount.textContent = "Tài khoản: " + label + src + (data.uptime_seconds ? (" • " + Math.round(data.uptime_seconds) + "s") : "");
         autoAccount.classList.remove("hidden");
       } else {
+        autoAccount.classList.remove("multi");
         autoAccount.classList.add("hidden");
       }
     }
@@ -4769,6 +4810,13 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
     if (autoRunBadge) { autoRunBadge.textContent = "CHƯA KÍCH HOẠT"; autoRunBadge.classList.remove("on"); }
   }
 
+  function autoShowAccountChecking(){
+    if (!autoAccount) return;
+    autoAccount.classList.add("multi");
+    autoAccount.innerHTML = '<div class="auto-acc-checking"><span class="auto-acc-spin"></span><span>Đang kiểm tra tài khoản...</span></div>';
+    autoAccount.classList.remove("hidden");
+  }
+
   async function startAutoJoin(){
     if (autoBusy || !autoPanel) return;
     const raw = (autoCookieInput && autoCookieInput.value ? autoCookieInput.value : "").trim();
@@ -4783,7 +4831,8 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
     if (autoStopBtn) autoStopBtn.disabled = true;
     const opts = autoReadOptions();
     autoSetOptionsDisabled(true);
-    if (autoStatusText) autoStatusText.textContent = "Đang xác thực cookie và khởi động worker...";
+    if (autoStatusText) autoStatusText.textContent = "Đang kiểm tra tài khoản...";
+    autoShowAccountChecking();
     try {
       const r = await autoRequest("/goody/auto/start", {
         method: "POST",
@@ -4799,6 +4848,7 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
       if (!r.data || !r.data.ok) {
         const msg = (r.data && r.data.message) || "Không thể bắt đầu tự động tham gia.";
         if (autoStatusText) autoStatusText.textContent = msg;
+        if (autoAccount) autoAccount.classList.add("hidden");
         showToast(msg);
         return;
       }
@@ -4810,6 +4860,7 @@ select.auto-input{appearance:none;-webkit-appearance:none;background-image:linea
     } catch (e) {
       const msg = "Không kết nối được máy chủ, vui lòng thử lại.";
       if (autoStatusText) autoStatusText.textContent = msg;
+      if (autoAccount) autoAccount.classList.add("hidden");
       showToast(msg);
     } finally {
       autoBusy = false;
