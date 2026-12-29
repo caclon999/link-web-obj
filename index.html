@@ -667,6 +667,8 @@ footer b{color:#c4d3e6;font-weight:700}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.16);
   transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
 }
+.menu-item .ic.ic-img{padding:0;overflow:hidden;background:rgba(8,14,27,.9)}
+.menu-item .ic.ic-img img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 .menu-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .menu-label{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .menu-chevron{
@@ -1442,8 +1444,22 @@ footer b{color:#c4d3e6;font-weight:700}
 .auto-btn:active:not(:disabled){transform:scale(.97)}
 .auto-btn:disabled{opacity:.45;cursor:not-allowed;filter:saturate(.6)}
 .auto-hint{margin-top:9px;font-size:10px;line-height:1.55;color:#8799b3}
+.auto-account-chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;border:1px solid rgba(0,255,170,.24);background:rgba(0,255,170,.10);color:#9dffdc;font-weight:800;white-space:nowrap}
+.auto-event-acc{color:#8fefff;font-weight:800;margin-right:2px}
+.auto-title-ic{width:26px;height:26px;border-radius:8px;object-fit:cover;vertical-align:-5px;margin-right:4px;box-shadow:0 0 12px rgba(0,217,255,.28)}
+.auto-inline-ic{width:15px;height:15px;border-radius:5px;object-fit:cover;vertical-align:-2px;margin-right:3px;box-shadow:0 0 8px rgba(0,217,255,.2)}
+.auto-item-ic{width:15px;height:15px;border-radius:5px;object-fit:cover;vertical-align:-2px;margin-right:3px}
+.auto-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.auto-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.auto-field-wide{grid-column:span 2}
+.auto-field>span{font-size:8.5px;font-weight:900;letter-spacing:.7px;color:#8fb7d6;line-height:1.35}
+.auto-input{width:100%;box-sizing:border-box;height:36px;border-radius:10px;border:1px solid rgba(124,144,170,.26);background:rgba(8,14,27,.9);color:#eafaff;padding:0 10px;font-size:11.5px;font-weight:700;outline:none;font-family:inherit;color-scheme:dark}
+select.auto-input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7eeaff 50%),linear-gradient(135deg,#7eeaff 50%,transparent 50%);background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px}
+.auto-input:focus{border-color:rgba(0,217,255,.55);box-shadow:0 0 0 3px rgba(0,217,255,.08)}
+.auto-input:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:420px){.auto-filter-grid{grid-template-columns:1fr}.auto-field-wide{grid-column:span 1}}
 .auto-account{margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,255,170,.2);background:rgba(0,255,170,.06);font-size:10.5px;font-weight:800;color:#9dffdc}
-.auto-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
+.auto-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
 .auto-stat{
   border:1px solid rgba(0,217,255,.11);border-radius:12px;padding:9px 6px 8px;text-align:center;
   background:rgba(9,16,30,.66);
@@ -1477,6 +1493,7 @@ footer b{color:#c4d3e6;font-weight:700}
   .auto-grid{grid-template-columns:1fr}
   .auto-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .auto-actions .auto-btn{flex:1 1 auto}
+  .auto-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 </style>
@@ -1522,7 +1539,7 @@ footer b{color:#c4d3e6;font-weight:700}
     </div>
     <div class="drawer-section">
       <button id="menuGoody" class="menu-item active" type="button" style="--i:0">
-        <span class="ic">🎁</span>
+        <span class="ic ic-img"><img src="goody-bag.jpg" alt=""></span>
         <span class="menu-body"><span class="menu-label">Giải OBJ GOODY_BAG</span></span>
         <span class="menu-chevron" aria-hidden="true">›</span>
       </button>
@@ -1543,7 +1560,7 @@ footer b{color:#c4d3e6;font-weight:700}
     </div>
     <div class="drawer-section">
       <button id="menuAutoCoins" class="menu-item" type="button" style="--i:3">
-        <span class="ic">🪙</span>
+        <span class="ic ic-img"><img src="goody-bag.jpg" alt=""></span>
         <span class="menu-body">
           <span class="menu-label">TỰ ĐỘNG THAM GIA TÚI GOODY_BAG</span>
         </span>
@@ -1603,7 +1620,7 @@ footer b{color:#c4d3e6;font-weight:700}
       <div class="scan-ring r2"></div>
       <div class="scan-ring r3"></div>
       <div class="scan-beam"></div>
-      <div class="scan-core"><img src="" alt="Goody Bag"></div>
+      <div class="scan-core"><img src="goody-bag.jpg" alt="Goody Bag"></div>
     </div>
     <div class="scan-info">
       <div class="scan-title" id="scanTitle">ĐANG GIẢI MÃ...</div>
@@ -1701,21 +1718,47 @@ footer b{color:#c4d3e6;font-weight:700}
   <section id="autoPanel" class="panel auto-panel hidden">
     <div class="auto-head">
       <div>
-        <div class="auto-eyebrow">// AUTO GOODY_BAG • MULTI-THREAD</div>
-        <h2 class="auto-title">Tự động tham gia túi quà</h2>
+        <div class="auto-eyebrow">// AUTO GOODY_BAG • MULTI-ACCOUNT • 1 TÚI/LẦN</div>
+        <h2 class="auto-title"><img class="auto-title-ic" src="goody-bag.jpg" alt="">Tự động tham gia túi quà</h2>
         <p class="auto-sub" id="autoStatusText">Chưa bắt đầu.</p>
       </div>
       <div id="autoRunBadge" class="auto-badge">ĐANG TẮT</div>
     </div>
     <div class="auto-cookie-box">
-      <label class="auto-label" for="autoCookieInput">COOKIE TIKTOK • mã hoá AES-GCM trong bộ nhớ, không trả ra client</label>
-      <textarea id="autoCookieInput" class="auto-cookie-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán cookie TikTok vào đây..."></textarea>
+      <label class="auto-label" for="autoCookieInput">DANH SÁCH COOKIE TIKTOK • mỗi dòng 1 cookie • mã hoá AES-GCM trong bộ nhớ, không trả ra client</label>
+      <textarea id="autoCookieInput" class="auto-cookie-input" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán cookie TikTok vào đây, mỗi dòng 1 cookie..."></textarea>
+      <div class="auto-filter-grid">
+        <label class="auto-field auto-field-wide" for="autoMode">
+          <span>LOẠI TÚI THAM GIA</span>
+          <select id="autoMode" class="auto-input">
+            <option value="3">3. Cả 2 (không fan club + fan club level 1)</option>
+            <option value="1">1. Chỉ túi KHÔNG có fan club</option>
+            <option value="2">2. Chỉ túi FAN CLUB (level 1)</option>
+          </select>
+        </label>
+        <label class="auto-field" for="autoMinCoins">
+          <span>XU TỐI THIỂU</span>
+          <input id="autoMinCoins" class="auto-input" type="number" min="0" step="1" value="0" inputmode="decimal">
+        </label>
+        <label class="auto-field" for="autoMinRatio">
+          <span>RATIO TỐI THIỂU (Xu / người nhận)</span>
+          <input id="autoMinRatio" class="auto-input" type="number" min="0" step="0.1" value="0" inputmode="decimal">
+        </label>
+        <label class="auto-field" for="autoJoinMin">
+          <span>THAM GIA TỪ (GIÂY TRƯỚC KHI MỞ)</span>
+          <input id="autoJoinMin" class="auto-input" type="number" min="0" step="1" value="30" inputmode="numeric">
+        </label>
+        <label class="auto-field" for="autoJoinMax">
+          <span>ĐẾN (GIÂY TRƯỚC KHI MỞ)</span>
+          <input id="autoJoinMax" class="auto-input" type="number" min="0" step="1" value="60" inputmode="numeric">
+        </label>
+      </div>
       <div class="auto-actions">
         <button id="autoStartBtn" class="auto-btn primary" type="button">▶ BẮT ĐẦU</button>
         <button id="autoStopBtn" class="auto-btn danger" type="button">■ DỪNG</button>
         <button id="autoRefreshBtn" class="auto-btn ghost" type="button">↻ LÀM MỚI</button>
       </div>
-      <div class="auto-hint">Tự động quét LIVE có túi, tham gia túi tham gia / bình luận / chia sẻ; túi fan club level 1 chỉ tham gia khi tài khoản đạt, level 3/5/10 được bỏ qua. Chờ túi mở rồi đối chiếu winner_list để hiện kết quả.</div>
+      <div class="auto-hint">Mỗi cookie là 1 tài khoản, chạy song song; trong từng tài khoản chỉ tham gia 1 túi, chờ có kết quả rồi mới sang túi kế tiếp. Túi fan club chỉ nhận level 1 (bỏ qua level 3/5/10). Túi bình luận yêu cầu super fan/fan club mà tài khoản chưa đạt sẽ tự động bỏ qua. Thời gian tham gia random trong khoảng giây đã chọn trước khi túi mở.</div>
     </div>
     <div id="autoAccount" class="auto-account hidden"></div>
     <div class="auto-stats">
@@ -1724,11 +1767,12 @@ footer b{color:#c4d3e6;font-weight:700}
       <div class="auto-stat"><b id="autoStatPending">0</b><span>Chờ mở</span></div>
       <div class="auto-stat win"><b id="autoStatWon">0</b><span>Thắng</span></div>
       <div class="auto-stat lose"><b id="autoStatLost">0</b><span>Nịt</span></div>
+      <div class="auto-stat"><b id="autoStatUnknown">0</b><span>Chưa rõ</span></div>
       <div class="auto-stat"><b id="autoStatSkipped">0</b><span>Bỏ qua</span></div>
     </div>
     <div class="auto-grid">
       <div class="auto-block">
-        <div class="auto-block-head"><span>🎁 TÚI ĐANG CHỜ MỞ</span><span id="autoPendingCount" class="auto-count">0</span></div>
+        <div class="auto-block-head"><span><img class="auto-inline-ic" src="goody-bag.jpg" alt="">TÚI ĐANG CHỜ MỞ</span><span id="autoPendingCount" class="auto-count">0</span></div>
         <div id="autoPending" class="auto-list"><div class="auto-empty">Chưa có túi nào đang chờ mở.</div></div>
       </div>
       <div class="auto-block">
@@ -2644,6 +2688,12 @@ footer b{color:#c4d3e6;font-weight:700}
   const autoStatusText = document.getElementById("autoStatusText");
   const autoRunBadge = document.getElementById("autoRunBadge");
   const autoCookieInput = document.getElementById("autoCookieInput");
+  const autoMode = document.getElementById("autoMode");
+  const autoMinCoins = document.getElementById("autoMinCoins");
+  const autoMinRatio = document.getElementById("autoMinRatio");
+  const autoJoinMin = document.getElementById("autoJoinMin");
+  const autoJoinMax = document.getElementById("autoJoinMax");
+  const autoOptionsInputs = [autoMode, autoMinCoins, autoMinRatio, autoJoinMin, autoJoinMax];
   const autoStartBtn = document.getElementById("autoStartBtn");
   const autoStopBtn = document.getElementById("autoStopBtn");
   const autoRefreshBtn = document.getElementById("autoRefreshBtn");
@@ -2653,6 +2703,7 @@ footer b{color:#c4d3e6;font-weight:700}
   const autoStatPending = document.getElementById("autoStatPending");
   const autoStatWon = document.getElementById("autoStatWon");
   const autoStatLost = document.getElementById("autoStatLost");
+  const autoStatUnknown = document.getElementById("autoStatUnknown");
   const autoStatSkipped = document.getElementById("autoStatSkipped");
   const autoPending = document.getElementById("autoPending");
   const autoPendingCount = document.getElementById("autoPendingCount");
@@ -4097,7 +4148,7 @@ footer b{color:#c4d3e6;font-weight:700}
       '<span class="coin c2">₫</span>' +
       '<span class="coin c3">₫</span>' +
       '<span class="coin c4">₫</span>' +
-      '<img class="bag-img" src="' + ((window.API_BASE || '') + '/goody-bag.jpg') + '" alt="Goody Bag" draggable="false">';
+      '<img class="bag-img" src="goody-bag.jpg" alt="Goody Bag" draggable="false">';
     hero.appendChild(stage);
 
     const value = document.createElement("div");
@@ -4515,6 +4566,7 @@ footer b{color:#c4d3e6;font-weight:700}
   let autoBusy = false;
   let autoSeq = 0;
   let autoLastData = null;
+  let autoOptionsTouched = false;
 
   function autoTimeText(ts){
     try {
@@ -4538,6 +4590,41 @@ footer b{color:#c4d3e6;font-weight:700}
     return Math.round(n) + "s";
   }
 
+  function autoReadOptions(){
+    function num(el, def){
+      if (!el) return def;
+      const n = Number(el.value);
+      return (isFinite(n) && n >= 0) ? n : def;
+    }
+    let mode = autoMode ? Number(autoMode.value) : 3;
+    if ([1, 2, 3].indexOf(mode) < 0) mode = 3;
+    let jmin = num(autoJoinMin, 30);
+    let jmax = num(autoJoinMax, 60);
+    if (jmax < jmin) { const tmp = jmin; jmin = jmax; jmax = tmp; }
+    return {
+      mode: mode,
+      min_coins: num(autoMinCoins, 0),
+      min_ratio: num(autoMinRatio, 0),
+      join_min_sec: jmin,
+      join_max_sec: jmax
+    };
+  }
+
+  function autoApplyOptions(opts){
+    if (!opts) return;
+    if (autoMode) autoMode.value = String(opts.mode == null ? 3 : opts.mode);
+    if (autoMinCoins) autoMinCoins.value = String(opts.min_coins == null ? 0 : opts.min_coins);
+    if (autoMinRatio) autoMinRatio.value = String(opts.min_ratio == null ? 0 : opts.min_ratio);
+    if (autoJoinMin) autoJoinMin.value = String(opts.join_min_sec == null ? 30 : opts.join_min_sec);
+    if (autoJoinMax) autoJoinMax.value = String(opts.join_max_sec == null ? 60 : opts.join_max_sec);
+  }
+
+  function autoSetOptionsDisabled(disabled){
+    [autoMode, autoMinCoins, autoMinRatio, autoJoinMin, autoJoinMax].forEach(function(el){
+      if (el) el.disabled = !!disabled;
+    });
+  }
+
   function renderAuto(data){
     if (!data || !autoPanel) return;
     autoLastData = data;
@@ -4548,9 +4635,17 @@ footer b{color:#c4d3e6;font-weight:700}
       autoRunBadge.classList.toggle("on", running);
     }
     if (autoAccount) {
+      const accounts = Array.isArray(data.accounts) ? data.accounts : [];
       const label = data.account_label || "";
-      const src = data.cookie_source ? (" • Nguồn: " + data.cookie_source) : "";
-      if (label) {
+      if (accounts.length) {
+        const chips = accounts.map(function(a){
+          return '<span class="auto-account-chip">' + esc(a.account || a.label || "") + '</span>';
+        }).join("");
+        const extra = (data.uptime_seconds ? (" • " + Math.round(data.uptime_seconds) + "s") : "") + (data.cookie_encrypted ? " • cookie đã mã hoá" : "");
+        autoAccount.innerHTML = '<span>Tài khoản (' + accounts.length + '): </span>' + chips + '<span>' + esc(extra) + '</span>';
+        autoAccount.classList.remove("hidden");
+      } else if (label) {
+        const src = data.cookie_source ? (" • Nguồn: " + data.cookie_source) : "";
         autoAccount.textContent = "Tài khoản: " + label + src + (data.uptime_seconds ? (" • " + Math.round(data.uptime_seconds) + "s") : "");
         autoAccount.classList.remove("hidden");
       } else {
@@ -4563,7 +4658,10 @@ footer b{color:#c4d3e6;font-weight:700}
     if (autoStatPending) autoStatPending.textContent = Number(st.pending || 0);
     if (autoStatWon) autoStatWon.textContent = Number(st.won || 0);
     if (autoStatLost) autoStatLost.textContent = Number(st.lost || 0);
+    if (autoStatUnknown) autoStatUnknown.textContent = Number(st.unknown || 0);
     if (autoStatSkipped) autoStatSkipped.textContent = Number(st.skipped || 0);
+    if (!running && !autoOptionsTouched && data.options) autoApplyOptions(data.options);
+    autoSetOptionsDisabled(running || autoBusy);
 
     const pending = Array.isArray(data.pending) ? data.pending : [];
     if (autoPendingCount) autoPendingCount.textContent = String(pending.length);
@@ -4577,9 +4675,10 @@ footer b{color:#c4d3e6;font-weight:700}
           parts.push("còn " + autoRemainText(p.remaining_seconds));
           if (p.tries) parts.push("kiểm tra " + Number(p.tries) + " lần");
           const handle = p.handle ? ("@" + p.handle) : "LIVE";
+          const acc = p.account ? (esc(p.account) + ' • ') : '';
           return '<div class="auto-item">' +
-            '<div class="auto-item-msg">🎁 ' + esc(String(p.coins || 0)) + ' Xu</div>' +
-            '<div class="auto-item-meta">' + esc(handle) + ' • ' + esc(parts.join(" • ")) + '</div>' +
+            '<div class="auto-item-msg"><img class="auto-item-ic" src="goody-bag.jpg" alt="">' + esc(String(p.coins || 0)) + ' Xu</div>' +
+            '<div class="auto-item-meta">' + acc + esc(handle) + ' • ' + esc(parts.join(" • ")) + '</div>' +
             '</div>';
         }).join("");
       }
@@ -4595,6 +4694,7 @@ footer b{color:#c4d3e6;font-weight:700}
           const won = !!r.won;
           const msg = r.message || (won ? ("Nhận đc " + Number(r.coins || 0) + " Xu") : "Nịt r");
           const meta = [];
+          if (r.account) meta.push(r.account);
           if (r.handle) meta.push("@" + r.handle);
           if (r.method_label) meta.push(r.method_label);
           if (r.bag_coins) meta.push("Túi " + r.bag_coins + " Xu");
@@ -4616,9 +4716,10 @@ footer b{color:#c4d3e6;font-weight:700}
         autoEvents.innerHTML = events.map(function(e){
           const kind = String(e.kind || "info").replace(/[^a-z]/g, "");
           const tm = autoTimeText(e.t);
+          const accPrefix = e.account ? ('<span class="auto-event-acc">' + esc(String(e.account)) + '</span> ') : '';
           return '<div class="auto-event kind-' + kind + '">' +
             '<span class="auto-event-dot"></span>' +
-            '<span class="auto-event-text">' + esc(String(e.message || "")) + '</span>' +
+            '<span class="auto-event-text">' + accPrefix + esc(String(e.message || "")) + '</span>' +
             '<span class="auto-event-time">' + esc(tm) + '</span>' +
             '</div>';
         }).join("");
@@ -4680,13 +4781,15 @@ footer b{color:#c4d3e6;font-weight:700}
     autoBusy = true;
     if (autoStartBtn) autoStartBtn.disabled = true;
     if (autoStopBtn) autoStopBtn.disabled = true;
+    const opts = autoReadOptions();
+    autoSetOptionsDisabled(true);
     if (autoStatusText) autoStatusText.textContent = "Đang xác thực cookie và khởi động worker...";
     try {
       const r = await autoRequest("/goody/auto/start", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         cache: "no-store",
-        body: JSON.stringify({device_id: DEVICE_ID, cookie: raw})
+        body: JSON.stringify({device_id: DEVICE_ID, cookies: raw, options: opts})
       });
       if (r.data && r.data.activated === false) {
         setAutoActivationError(r.data.message);
@@ -4700,6 +4803,8 @@ footer b{color:#c4d3e6;font-weight:700}
         return;
       }
       if (autoCookieInput) autoCookieInput.value = "";
+      autoOptionsTouched = false;
+      if (r.data.options) autoApplyOptions(r.data.options);
       renderAuto(r.data);
       showToast("Đã bật tự động tham gia túi GOODY_BAG.");
     } catch (e) {
@@ -4708,8 +4813,10 @@ footer b{color:#c4d3e6;font-weight:700}
       showToast(msg);
     } finally {
       autoBusy = false;
-      if (autoStartBtn) autoStartBtn.disabled = !!(autoLastData && autoLastData.running);
-      if (autoStopBtn) autoStopBtn.disabled = !(autoLastData && autoLastData.running);
+      const stillRunning = !!(autoLastData && autoLastData.running);
+      autoSetOptionsDisabled(stillRunning);
+      if (autoStartBtn) autoStartBtn.disabled = stillRunning;
+      if (autoStopBtn) autoStopBtn.disabled = !stillRunning;
     }
   }
 
@@ -4742,6 +4849,11 @@ footer b{color:#c4d3e6;font-weight:700}
     }
   }
 
+  autoOptionsInputs.forEach(function(el){
+    if (!el) return;
+    el.addEventListener("input", function(){ autoOptionsTouched = true; });
+    el.addEventListener("change", function(){ autoOptionsTouched = true; });
+  });
   if (autoStartBtn) autoStartBtn.addEventListener("click", startAutoJoin);
   if (autoStopBtn) autoStopBtn.addEventListener("click", stopAutoJoin);
   if (autoRefreshBtn) autoRefreshBtn.addEventListener("click", function(){ loadAutoStatus(false); });
