@@ -746,6 +746,13 @@ select.auto-input{
 .bot-pill.ratio{border-color:rgba(244,114,182,.2);background:rgba(244,114,182,.07);color:#f9a8d4;font-variant-numeric:tabular-nums}
 .bot-pill.method{border-color:rgba(34,211,238,.2);background:rgba(34,211,238,.07);color:#a5f3fc}
 .bot-pill.level{border-color:rgba(139,92,246,.24);background:rgba(139,92,246,.09);color:#c4b5fd}
+.bot-pill.event{border-color:rgba(34,211,238,.34);background:rgba(34,211,238,.1);color:#a5f3fc}
+.bot-pill.quality{border-color:rgba(34,197,94,.36);background:rgba(34,197,94,.1);color:#bbf7d0}
+.bot-pill.warn{border-color:rgba(244,63,94,.55);background:rgba(244,63,94,.16);color:#fecdd3;animation:botWarnPulse 1s ease-in-out infinite}
+@keyframes botWarnPulse{0%,100%{box-shadow:0 0 0 rgba(244,63,94,0);filter:brightness(1)}50%{box-shadow:0 0 14px rgba(244,63,94,.55);filter:brightness(1.25)}}
+.bot-item-row.event{border-color:rgba(34,211,238,.3)}
+.bot-item-row.big-event{border-color:rgba(244,63,94,.42);background:linear-gradient(135deg,rgba(244,63,94,.08),rgba(34,211,238,.05))}
+.bot-item-row.quality{border-color:rgba(34,197,94,.26)}
 .bot-pill.cd{border-color:rgba(34,211,238,.2);background:rgba(7,13,25,.6);color:#a5f3fc;font-family:var(--mono);font-weight:800}
 .bot-pill.cd.done{border-color:rgba(100,116,139,.2);background:rgba(100,116,139,.07);color:#a8b6cc}
 .bot-content{margin-top:6px;padding:5px 7px;border-radius:7px;background:rgba(0,0,0,.22);font-size:9.5px;color:#b9cce4;line-height:1.4;word-break:break-word;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1180,6 +1187,8 @@ select.auto-input{
     <div id="botTabs" class="bot-tabs hidden">
       <button class="bot-tab active" type="button" data-tab="all">Tất cả <span id="tabAllCount">0</span></button>
       <button class="bot-tab" type="button" data-tab="chest">Rương Xu <span id="tabChestCount">0</span></button>
+      <button class="bot-tab" type="button" data-tab="event">Rương Sự Kiện <span id="tabEventCount">0</span></button>
+      <button class="bot-tab" type="button" data-tab="quality">Rương Nhân Phẩm <span id="tabQualityCount">0</span></button>
       <button class="bot-tab" type="button" data-tab="treo">Rương treo <span id="tabTreoCount">0</span></button>
       <button class="bot-tab" type="button" data-tab="test">Rương test <span id="tabTestCount">0</span></button>
       <button class="bot-tab" type="button" data-tab="bag">Túi Xu <span id="tabBagCount">0</span></button>
@@ -2373,6 +2382,8 @@ select.auto-input{
   const botResultInfo = document.getElementById("botResultInfo");
   const tabAllCount = document.getElementById("tabAllCount");
   const tabChestCount = document.getElementById("tabChestCount");
+  const tabEventCount = document.getElementById("tabEventCount");
+  const tabQualityCount = document.getElementById("tabQualityCount");
   const tabTreoCount = document.getElementById("tabTreoCount");
   const tabTestCount = document.getElementById("tabTestCount");
   const tabBagCount = document.getElementById("tabBagCount");
@@ -2943,6 +2954,8 @@ select.auto-input{
           content: bag.content || "", remaining: bag.remaining_seconds,
           method_label: bag.method_label || "",
           level_label: bag.level_label || "",
+          chest_name: "", is_event: false, is_quality: false, is_big_event: false,
+          big_warning: "", share_ratio: null,
           chest_type: "", chest: null,
           ratioNum: ratioNum,
           ratioLabel: ratioNum === null ? "" : ratioNum.toFixed(2),
@@ -2961,6 +2974,11 @@ select.auto-input{
           coins: Number(chest.coins) || 0, winners: chest.people,
           content: "", remaining: chest.remaining_seconds,
           method_label: "", level_label: "",
+          chest_name: chest.chest_name || "",
+          is_event: !!chest.is_event, is_quality: !!chest.is_quality,
+          is_big_event: !!chest.is_big_event,
+          big_warning: chest.big_warning || "",
+          share_ratio: chest.share_ratio,
           ratioNum: ratioNum,
           ratioLabel: chest.ratio || (ratioNum === null ? "" : ratioNum.toFixed(2)),
           per_person: chest.per_person,
@@ -2974,6 +2992,14 @@ select.auto-input{
   function botTabMatch(en, tab){
     if (tab === "bag") return en.kind === "bag";
     if (tab === "chest") return en.kind === "chest" && (en.chest_type || "active") === "active";
+    if (tab === "event") {
+      if (en.kind !== "chest" || !en.is_event || en.chest_type === "treo" || en.chest_type === "test") return false;
+      const rem = Number(en.remaining);
+      // Rương sự kiện: chỉ hiển thị khi còn dưới 1 phút 45 giây để share LIVE kịp.
+      return en.remaining !== null && en.remaining !== undefined && en.remaining !== "" &&
+        isFinite(rem) && rem > 0 && rem < 105;
+    }
+    if (tab === "quality") return en.kind === "chest" && !!en.is_quality;
     if (tab === "treo") return en.kind === "chest" && en.chest_type === "treo";
     if (tab === "test") return en.kind === "chest" && en.chest_type === "test";
     return true;
@@ -2989,6 +3015,8 @@ select.auto-input{
     const entries = getBotEntries();
     tabAllCount.textContent = String(countBotRooms(entries));
     tabChestCount.textContent = String(countBotRooms(entries.filter(function(e){ return botTabMatch(e, "chest"); })));
+    if (tabEventCount) tabEventCount.textContent = String(countBotRooms(entries.filter(function(e){ return botTabMatch(e, "event"); })));
+    if (tabQualityCount) tabQualityCount.textContent = String(countBotRooms(entries.filter(function(e){ return botTabMatch(e, "quality"); })));
     tabTreoCount.textContent = String(countBotRooms(entries.filter(function(e){ return botTabMatch(e, "treo"); })));
     tabTestCount.textContent = String(countBotRooms(entries.filter(function(e){ return botTabMatch(e, "test"); })));
     tabBagCount.textContent = String(countBotRooms(entries.filter(function(e){ return botTabMatch(e, "bag"); })));
@@ -2998,6 +3026,8 @@ select.auto-input{
     const entries = getBotEntries();
     const bags = entries.filter(function(e){ return e.kind === "bag"; }).length;
     const chests = entries.filter(function(e){ return e.kind === "chest"; }).length;
+    const events = entries.filter(function(e){ return botTabMatch(e, "event"); }).length;
+    const qualities = entries.filter(function(e){ return botTabMatch(e, "quality"); }).length;
     const matchedRooms = countBotRooms(entries);
     botStats.innerHTML = "";
     [
@@ -3005,6 +3035,8 @@ select.auto-input{
       [fmtNumber(data.scanned || 0), t("Đã quét"), "green"],
       [fmtNumber(matchedRooms), t("LIVE trúng"), "pink"],
       [fmtNumber(chests), t("Rương"), "pink"],
+      [fmtNumber(events), t("Rương Sự Kiện"), "gold"],
+      [fmtNumber(qualities), t("Rương Nhân Phẩm"), "green"],
       [fmtNumber(bags), t("Túi"), "gold"]
     ].forEach(function(st){
       const box = botEl("div", "bot-stat" + (st[2] ? " " + st[2] : ""));
@@ -3080,6 +3112,9 @@ select.auto-input{
 
   function itemVisualClass(en){
     if (en.kind === "bag") return "bag";
+    if (en.kind === "chest" && en.is_big_event) return "chest event big-event";
+    if (en.kind === "chest" && en.is_event) return "chest event";
+    if (en.kind === "chest" && en.is_quality) return "chest quality";
     if (en.chest_type === "test") return "chest test";
     if (en.chest_type === "treo") return "chest treo";
     return "chest";
@@ -3087,6 +3122,7 @@ select.auto-input{
 
   function itemKindLabel(en){
     if (en.kind === "bag") return t("Túi Xu");
+    if (en.kind === "chest" && en.chest_name) return en.chest_name;
     if (en.chest_type === "test") return t("Rương test");
     if (en.chest_type === "treo") return t("Rương treo");
     return t("Rương Xu");
@@ -3095,6 +3131,7 @@ select.auto-input{
   function itemSummary(en){
     const label = itemKindLabel(en);
     if (en.kind === "bag") return t("{kind} {coins} {unit}", {kind: label, coins: fmtNumber(en.coins), unit: t("xu")});
+    if (en.kind === "chest" && en.is_quality) return t("{kind} {coins} {unit} • {v} xu/người", {kind: label, coins: fmtNumber(en.coins), unit: t("xu"), v: Number(en.share_ratio || 0).toFixed(2)});
     if (en.chest_type === "test") return t("{kind} {v} {unit}", {kind: label, v: (en.ratioLabel || (fmtNumber(en.coins) + "/" + fmtNumber(en.winners))), unit: t("xu")});
     return t("{kind} {coins} {unit}", {kind: label, coins: fmtNumber(en.coins), unit: t("xu")});
   }
@@ -3163,6 +3200,15 @@ select.auto-input{
       if (en.kind === "bag" && en.method_label) {
         top.appendChild(botEl("span", "bot-pill method", t("Loại: {v}", {v: en.method_label})));
       }
+      if (en.kind === "chest" && en.is_event) {
+        top.appendChild(botEl("span", "bot-pill event", t("Share LIVE < 1p45")));
+      }
+      if (en.kind === "chest" && en.is_quality) {
+        top.appendChild(botEl("span", "bot-pill quality", t("> 5 xu/người")));
+      }
+      if (en.kind === "chest" && en.big_warning) {
+        top.appendChild(botEl("span", "bot-pill warn", en.big_warning));
+      }
       if (en.level_label && en.level_label !== "Level 0") {
         top.appendChild(botEl("span", "bot-pill level", en.level_label));
       }
@@ -3182,6 +3228,9 @@ select.auto-input{
       }
       if (en.kind === "chest" && en.chest_type === "test") {
         winText += (winText ? " • " : "") + t("1 xu/người");
+      }
+      if (en.kind === "chest" && en.is_quality) {
+        winText += (winText ? " • " : "") + t("Chia {v} xu/người", {v: Number(en.share_ratio || 0).toFixed(2)});
       }
       if (winText) bottom.appendChild(botEl("span", "bot-row-winners", winText));
 
@@ -3271,6 +3320,7 @@ select.auto-input{
         en.key, en.content || "", hasNumRem,
         en.winners === null || en.winners === undefined ? "" : String(en.winners),
         en.ratioLabel || "", en.method_label || "",
+        en.chest_name || "", en.is_event ? "E" : "", en.is_quality ? "Q" : "", en.big_warning || "",
         en.level_label && en.level_label !== "Level 0" ? en.level_label : ""
       ].join("~"));
     });
@@ -3408,6 +3458,8 @@ select.auto-input{
         const emptyLabels = {
           bag: t("Chưa phát hiện túi xu phù hợp."),
           chest: t("Chưa phát hiện rương xu phù hợp."),
+          event: t("Chưa phát hiện Rương Sự Kiện nào dưới 1 phút 45 giây."),
+          quality: t("Chưa phát hiện Rương Nhân Phẩm chia trên 5 xu/người."),
           treo: t("Chưa phát hiện rương treo phù hợp."),
           test: t("Chưa phát hiện rương test phù hợp.")
         };
