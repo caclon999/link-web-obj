@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đang chuyển hướng...</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#06070a;color:#e4fbff;font-family:system-ui,sans-serif;text-align:center;padding:24px}a{color:#5ce1ff}</style></head>
+<body><div><h2>Đang mở trang quản trị...</h2><p id="msg">Vui lòng chờ trong giây lát.</p></div>
+<script>
+(async function(){
+  var msg=document.getElementById('msg');
+  try {
+    var r=await fetch('https://raw.githubusercontent.com/caclon999/link-web-obj/main/link.txt?t='+Date.now(),{cache:'no-store'});
+    var base=(await r.text()).trim();
+    if(/^https?:\/\//i.test(base)){ location.replace(base.replace(/\/+$/,'')+'/qtv/'); return; }
+    msg.innerHTML='Web đang tạm tắt hoặc chưa có link công khai. <a href="https://caclon999.github.io/link-web-obj/">Quay lại trang chính</a>';
+  } catch(e) { msg.innerHTML='Không đọc được link máy chủ. <a href="https://caclon999.github.io/link-web-obj/">Quay lại trang chính</a>'; }
+})();
+</script></body></html>
