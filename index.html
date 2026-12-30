@@ -37,7 +37,7 @@
           const u = t.trim().split(/\s+/)[0].replace(/\/$/, "");
           // App ghi OFFLINE khi tunnel đã chết -> báo rõ thay vì để trình duyệt báo NXDOMAIN.
           if (/^offline$/i.test(u)) throw new Error(OFFLINE_MSG);
-          if (!/^https:\/\/[a-z0-9.-]+\.(?:trycloudflare\.com|serveousercontent\.com|lhr\.life|localhost\.run|pinggy-free\.link|pinggy\.net)$/i.test(u)) throw new Error("link.txt không chứa URL tunnel hợp lệ");
+          if (!/^https:\/\/[a-z0-9.-]+\.(?:trycloudflare\.com|serveousercontent\.com|lhr\.life|localhost\.run|pinggy-free\.link|pinggy\.net|ngrok-free\.dev|ngrok-free\.app|ngrok\.app|ngrok\.io)$/i.test(u)) throw new Error("link.txt không chứa URL tunnel hợp lệ");
           window.API_BASE = u;
           return u;
         })
@@ -47,20 +47,22 @@
   };
   window.apiFetch = async function(path, options){
     const base = await window.getApiBase();
+    const opts = Object.assign({}, options || {});
+    opts.headers = Object.assign({}, opts.headers || {}, {"ngrok-skip-browser-warning": "1"});
     let res;
     try {
-      res = await fetch(base + path, options || {});
+      res = await fetch(base + path, opts);
     } catch (err) {
       // Có thể tunnel vừa đổi link -> đọc lại link.txt một lần rồi thử lại.
       let fresh;
       try { fresh = await window.getApiBase(true); } catch (e2) { throw e2; }
-      return fetch(fresh + path, options || {});
+      return fetch(fresh + path, opts);
     }
     if (res.status === 530 || res.status === 502) {
       // Cloudflare trả 530 khi quick tunnel đã chết; thử đọc link.txt mới.
       let fresh = null;
       try { fresh = await window.getApiBase(true); } catch (e2) { throw e2; }
-      if (fresh && fresh !== base) return fetch(fresh + path, options || {});
+      if (fresh && fresh !== base) return fetch(fresh + path, opts);
     }
     return res;
   };
@@ -2462,7 +2464,9 @@ select.auto-input{
   // trang nhúng trong Flask dùng fetch cùng origin. Thiếu hàm này trang nhúng sẽ lỗi.
   function apiFetch(path, options){
     if (typeof window.apiFetch === "function") return window.apiFetch(path, options);
-    return fetch(path, options || {});
+    const opts = Object.assign({}, options || {});
+    opts.headers = Object.assign({}, opts.headers || {}, {"ngrok-skip-browser-warning": "1"});
+    return fetch(path, opts);
   }
 
   // ---------- Device / Key activation ----------
@@ -4028,7 +4032,9 @@ select.auto-input{
 
   function hApiFetch(path, options){
     if (typeof window.apiFetch === "function") return window.apiFetch(path, options);
-    return fetch(path, options || {});
+    const opts = Object.assign({}, options || {});
+    opts.headers = Object.assign({}, opts.headers || {}, {"ngrok-skip-browser-warning": "1"});
+    return fetch(path, opts);
   }
   function hApiJson(path, payload){
     return hApiFetch(path, {
